@@ -397,7 +397,7 @@
         modalBody.innerHTML =
           '<h2 class="modal-title">About Seafoam</h2>' +
           '<p class="modal-lede">An animated sci-fantasy romance web series created by Lauren Leven.</p>' +
-          '<p class="about-copy">Alex wakes far from Earth in a world shaped by the sea. Aboard a ship with a crew she barely knows, she looks for answers and finds herself drawn to Yunoire.</p>' +
+          '<p class="about-copy">Alex wakes far from Earth in a world shaped by the sea. Aboard a ship with a crew she barely knows, she has to work out who she can trust and what that trust might cost her. Seafoam is about power in friendships and relationships, and how we hurt the people we care about.</p>' +
           '<div class="fact-list"><span class="fact">Original animation</span><span class="fact">Sci-fantasy</span><span class="fact">Created by Lauren Leven</span></div>';
       }
     }
