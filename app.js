@@ -107,26 +107,68 @@
     window.addEventListener("scroll", updateBackgroundParallax, { passive: true });
     updateBackgroundParallax();
 
-    /* Keep the still image visible until the muted background video plays. */
+    /* Show only playing footage. The original clip's still covers blocked autoplay and errors. */
     function scheduleAmbientVideo() {
-      const video = document.querySelector("#ambientVideo");
-      const connection = navigator.connection;
+      const ambient = document.querySelector("#ambientVideo");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (!video || reducedMotion.matches || connection?.saveData) return;
+      if (!ambient || reducedMotion.matches || navigator.connection?.saveData) return;
 
-      const startVideo = function () {
+      function attachPlayer() {
         if (reducedMotion.matches) return;
-        video.addEventListener("playing", function () { video.classList.add("is-playing"); });
-        video.addEventListener("pause", function () { video.classList.remove("is-playing"); });
-        video.addEventListener("error", function () { video.classList.remove("is-playing"); });
-        video.src = "./assets/twilight-surf.mp4";
-        video.play().catch(function () { /* The still image remains visible. */ });
-      };
+
+        const videoId = "lwFjb6KHm88";
+        const options = new URLSearchParams({
+          controls: "0",
+          disablekb: "1",
+          fs: "0",
+          loop: "1",
+          playlist: videoId,
+          playsinline: "1",
+          enablejsapi: "1",
+          origin: window.location.origin,
+        });
+        const frame = document.createElement("iframe");
+        frame.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?" + options;
+        frame.id = "ambientPlayer";
+        frame.title = "Ambient ocean waves";
+        frame.tabIndex = -1;
+        frame.allow = "autoplay";
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        ambient.appendChild(frame);
+
+        const hidePlayer = function () { ambient.classList.remove("is-playing"); };
+        new window.YT.Player(frame, {
+          events: {
+            onReady: function ({ target }) {
+              if (reducedMotion.matches) return;
+              target.mute();
+              target.playVideo();
+            },
+            onStateChange: function ({ data }) {
+              ambient.classList.toggle("is-playing", data === window.YT.PlayerState.PLAYING);
+            },
+            onAutoplayBlocked: hidePlayer,
+            onError: hidePlayer,
+          },
+        });
+      }
+
+      function loadPlayerApi() {
+        if (reducedMotion.matches) return;
+        if (window.YT?.Player) {
+          attachPlayer();
+          return;
+        }
+        window.onYouTubeIframeAPIReady = attachPlayer;
+        const api = document.createElement("script");
+        api.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(api);
+      }
 
       if ("requestIdleCallback" in window) {
-        window.requestIdleCallback(startVideo, { timeout: 2500 });
+        window.requestIdleCallback(loadPlayerApi, { timeout: 2500 });
       } else {
-        window.setTimeout(startVideo, 1200);
+        window.setTimeout(loadPlayerApi, 1200);
       }
     }
 
@@ -138,7 +180,7 @@
        Episodes 1–4 and 6 are editable slots until their final titles and links are added.
     */
     const episodes = [
-      { number: "01", title: "Begin Again", description: "After waking far from Earth, Alex tries to make sense of her new surroundings. Meeting Yunoire gives her a first connection to this unfamiliar world.", videoId: "PmpK3zloNQU" },
+      { number: "01", title: "Begin Again", description: "After waking far from Earth, Alex tries to make sense of her new surroundings. Meeting Yunoire gives her a first connection to this unfamiliar world.", videoId: "LBONHKKhdYk", startSeconds: 1 },
       { number: "02", title: "The Dark Side of the Moon", description: "As Alex settles into life on the new world, she begins to notice that its beauty hides unsettling truths.", videoId: "bEexbCSNDW0" },
       { number: "03", title: "World Away", description: "Alex and Yunoire grow closer while comparing what they know about their worlds—and what neither of them can explain.", videoId: "woa_XZvQyeE" },
       { number: "04", title: "Trouble", description: "Tension rises among the crew as the expedition pushes forward, testing the fragile trust they have built.", videoId: "fMMxjRrJCSQ" },
@@ -149,16 +191,57 @@
       { number: "09", title: "Game Over", description: "The crew reaches a turning point. Their decisions now carry consequences for everyone aboard.", videoId: "0jO58onY4Sk" }
     ];
 
-    /* CHARACTER EDITING:
-       Change name, bio, initials, color, or image for each character.
-       Each image points to the matching character PNG in the repository.
-    */
     const characters = [
-      { name: "Alex", initials: "A", color: "linear-gradient(145deg,#0c3478,#061936)", image: "./alex.webp", bio: "Taken from Earth and pulled into F.A.T.E. Labs’ experiment, Alex has to decide which of her new allies she can trust." },
-      { name: "Yunoire", initials: "Y", color: "linear-gradient(145deg,#0c3478,#061936)", image: "./yunoire.webp", bio: "A Kir from the strange world Alex wakes up on. Her growing bond with Alex offers a glimpse of life beyond the experiment." },
-      { name: "Jack", initials: "J", color: "linear-gradient(145deg,#0c3478,#061936)", image: "./jack.webp", bio: "Part of Alex’s circle aboard the ship. As the crew is pushed into danger, Jack’s loyalties become harder to read." },
-      { name: "Charlotte", initials: "C", color: "linear-gradient(145deg,#0c3478,#061936)", image: "./charlotte.webp", bio: "A decisive member of the crew whose choices carry real consequences for the people around her." },
-      { name: "Apollo", initials: "A", color: "linear-gradient(145deg,#0c3478,#061936)", image: "./apollo.webp", bio: "A charismatic presence with influence over the crew—and intentions that are not always easy to see." }
+      {
+        name: "Alex",
+        initials: "A",
+        color: "linear-gradient(145deg,#0c3478,#061936)",
+        image: "./alex.webp",
+        bio: "Taken from Earth and pulled into F.A.T.E. Labs’ experiment, Alex has to decide which of her new allies she can trust.",
+        birthday: "March 28",
+        zodiac: "Aries",
+        bloodType: "O−",
+      },
+      {
+        name: "Yunoire",
+        initials: "Y",
+        color: "linear-gradient(145deg,#0c3478,#061936)",
+        image: "./yunoire.webp",
+        bio: "A Kir from the strange world Alex wakes up on. Her growing bond with Alex offers a glimpse of life beyond the experiment.",
+        birthday: "February 27",
+        zodiac: "Pisces",
+        bloodType: "AB+",
+      },
+      {
+        name: "Jack",
+        initials: "J",
+        color: "linear-gradient(145deg,#0c3478,#061936)",
+        image: "./jack.webp",
+        bio: "Jack is the crew’s one normal guy. He takes life aboard the ship one day at a time and deals with whatever’s in front of him.",
+        birthday: "May 7",
+        zodiac: "Taurus",
+        bloodType: "O+",
+      },
+      {
+        name: "Charlotte",
+        initials: "C",
+        color: "linear-gradient(145deg,#0c3478,#061936)",
+        image: "./charlotte.webp",
+        bio: "A decisive member of the crew whose choices carry real consequences for the people around her.",
+        birthday: "January 8",
+        zodiac: "Capricorn",
+        bloodType: "A+",
+      },
+      {
+        name: "Apollo",
+        initials: "A",
+        color: "linear-gradient(145deg,#0c3478,#061936)",
+        image: "./apollo.webp",
+        bio: "A charismatic presence with influence over the crew—and intentions that are not always easy to see.",
+        birthday: "August 8",
+        zodiac: "Leo",
+        bloodType: "B−",
+      },
     ];
 
     const modal = document.querySelector("#infoModal");
@@ -342,10 +425,24 @@
           button.classList.add("is-active");
           button.setAttribute("aria-selected", "true");
           modalBody.querySelector("#dossierContent").innerHTML = button.dataset.fileTab === "details"
-            ? '<dl class="dossier-facts"><div><dt>Birthday</dt><dd>Undisclosed</dd></div><div><dt>Blood type</dt><dd>Undisclosed</dd></div></dl>'
+            ? '<dl class="dossier-facts">' +
+                '<div><dt>Birthday</dt><dd>' + character.birthday + '<small class="dossier-zodiac">' + character.zodiac + '</small></dd></div>' +
+                '<div><dt>Blood type</dt><dd>' + character.bloodType + '</dd></div>' +
+              '</dl>'
             : '<p class="about-copy">' + character.bio + '</p>';
         });
       });
+    }
+
+    function episodeEmbedUrl(episode, autoplay = false) {
+      const params = new URLSearchParams({ rel: "0" });
+      if (episode.startSeconds) params.set("start", episode.startSeconds);
+      if (autoplay) {
+        params.set("autoplay", "1");
+        params.set("mute", "1");
+        params.set("playsinline", "1");
+      }
+      return "https://www.youtube-nocookie.com/embed/" + episode.videoId + "?" + params;
     }
 
     function chooseEpisode(number) {
@@ -361,7 +458,7 @@
       activeEpisode = episode.number;
       videoFrame.title = "Seafoam Episode " + Number(episode.number) + " — " + episode.title;
       if (videoStarted) {
-        videoFrame.src = "https://www.youtube-nocookie.com/embed/" + episode.videoId + "?rel=0";
+        videoFrame.src = episodeEmbedUrl(episode);
       } else {
         videoPoster.dataset.fallback = "";
         videoPoster.classList.remove("is-unavailable");
@@ -396,7 +493,7 @@
       if (!episode || !episode.videoId) return;
       videoStarted = true;
       videoFrame.title = "Seafoam Episode " + Number(episode.number) + " — " + episode.title;
-      videoFrame.src = "https://www.youtube-nocookie.com/embed/" + episode.videoId + "?rel=0&autoplay=1&mute=1&playsinline=1";
+      videoFrame.src = episodeEmbedUrl(episode, true);
       videoFrame.hidden = false;
       playVideoButton.hidden = true;
     });

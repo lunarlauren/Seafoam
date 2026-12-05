@@ -45,24 +45,24 @@
       inset: 0;
       overflow: hidden;
       pointer-events: none;
-      background: #07142c url("./assets/twilight-surf.webp") center / cover no-repeat;
+      background: #07142c url("./assets/original-ocean.webp") center / cover no-repeat;
     }
-    .ambient-video video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity .7s ease;
-    }
-    .ambient-video video.is-playing { opacity: 1; }
-    .ambient-video::after {
+    .ambient-video iframe {
       position: absolute;
-      inset: 0;
-      content: "";
-      background: linear-gradient(180deg, #030b1abe, #051a315c 55%, #030b1ae8);
+      top: 50%;
+      left: 50%;
+      width: max(100vw, 177.78vh);
+      height: max(100vh, 56.25vw);
+      border: 0;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+    }
+    .ambient-video.is-playing iframe {
+      opacity: 1;
+      transition: opacity .35s ease;
     }
     @media (prefers-reduced-motion: reduce) {
-      .ambient-video video { display: none; }
+      .ambient-video iframe { display: none; }
     }
     body { background:#07142c; }
     button, a { color: inherit; font: inherit; }
@@ -777,6 +777,7 @@
 .dossier-facts div { padding:10px; border:1px solid rgba(75,157,247,.28); border-radius: var(--radius-sharp); background:linear-gradient(145deg,rgba(11,45,104,.78),rgba(6,25,54,.92)); }
 .dossier-facts dt { color:var(--aqua); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; }
 .dossier-facts dd { margin:4px 0 0; font: .9rem var(--serif); }
+.dossier-zodiac { display:block; margin-top:3px; color:var(--muted); font: .7rem var(--sans); }
 
 .player-play-icon {
   width: 52px;
