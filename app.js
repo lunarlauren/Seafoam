@@ -94,6 +94,26 @@
       }, { passive: true });
     }
 
+    const trailPreference = window.matchMedia("(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const cursorTrail = document.querySelector(".cursor-trail");
+    let lastTrailTime = -Infinity;
+    let lastTrailX = -Infinity;
+    let lastTrailY = -Infinity;
+
+    window.addEventListener("pointermove", function (event) {
+      if (!trailPreference.matches || event.pointerType !== "mouse" || !cursorTrail) return;
+      if (event.timeStamp - lastTrailTime < 25 || Math.hypot(event.clientX - lastTrailX, event.clientY - lastTrailY) < 6) return;
+
+      lastTrailTime = event.timeStamp;
+      lastTrailX = event.clientX;
+      lastTrailY = event.clientY;
+      const bubble = document.createElement("i");
+      bubble.style.left = event.clientX + "px";
+      bubble.style.top = event.clientY + "px";
+      cursorTrail.appendChild(bubble);
+      window.setTimeout(() => bubble.remove(), 300);
+    }, { passive: true });
+
     /* Gentle scroll parallax: move the star layer, never track the pointer. */
     let parallaxFrame = 0;
     function updateBackgroundParallax() {
@@ -344,15 +364,17 @@
           '<p class="modal-lede">Choose an episode to watch it in the player.</p>' +
           '<div class="episode-list">' +
           episodes.map(function (episode) {
-            const linked = Boolean(episode.videoId);
-            const state = linked ? "Play episode" : "Video link to be added";
-            return '<button class="episode-card gloss-button" type="button" data-episode="' + episode.number + '" aria-current="' + String(episode.number === activeEpisode) + '">' +
+            const status = episode.videoId
+              ? '<small class="episode-current" aria-hidden="true">Selected</small>'
+              : '<small>Video link to be added</small>';
+            const action = episode.videoId ? '<span class="episode-play-icon" aria-hidden="true"></span>' : '';
+            return '<button class="episode-card pearl" type="button" data-episode="' + episode.number + '" aria-current="' + String(episode.number === activeEpisode) + '">' +
               '<span class="episode-number">' + episode.number + '</span>' +
-              '<span><strong>' + episode.title + '</strong><small>' + state + '</small></span>' +
-              '</button>';
+              '<span><strong>' + episode.title + '</strong>' + status + '</span>' +
+              action + '</button>';
           }).join("") +
           '</div>' +
-          '<a class="watch-button gloss-button episode-youtube-link" href="https://www.youtube.com/@AphrosAnimation" target="_blank" rel="noopener">Watch on YouTube <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
+          '<a class="watch-button pearl episode-youtube-link" href="https://www.youtube.com/@AphrosAnimation" target="_blank" rel="noopener">Watch on YouTube <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
         modalBody.querySelectorAll("[data-episode]").forEach(function (button) {
           button.addEventListener("click", function () { chooseEpisode(button.dataset.episode); });
         });
@@ -397,7 +419,7 @@
         modalBody.innerHTML =
           '<h2 class="modal-title">About Seafoam</h2>' +
           '<p class="modal-lede">An animated sci-fantasy romance web series created by Lauren Leven.</p>' +
-          '<p class="about-copy">Alex wakes far from Earth in a world shaped by the sea. Aboard a ship with a crew she barely knows, she has to work out who she can trust and what that trust might cost her. Seafoam is about power in friendships and relationships, and how we hurt the people we care about.</p>' +
+          '<p class="about-copy">Taken from Earth, Alex finds a berth on a ship where everyone knows the rules except her. She grows close to Yunoire and starts to think of the crew as her own. By the time a favor begins to feel like a debt, saying no could cost her the place she’s come to call home.</p>' +
           '<div class="fact-list"><span class="fact">Original animation</span><span class="fact">Sci-fantasy</span><span class="fact">Created by Lauren Leven</span></div>';
       }
     }

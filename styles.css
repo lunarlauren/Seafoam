@@ -460,38 +460,38 @@
 
     .episode-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .episode-card {
+      position: relative;
       min-width: 0;
-      display: flex;
+      min-height: 60px;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) 10px;
       align-items: center;
       gap: 10px;
-      border: 1px solid #72e9e58c;
-      border-radius: var(--radius-sharp);
-      padding: 9px;
-      background:
-        radial-gradient(ellipse at 20% 0%, rgba(32,91,181,.4) 0 2%, transparent 23%),
-        linear-gradient(135deg, #0c3476, #08285f 65%, #061b43);
-      box-shadow: inset 0 1px 0 #70e9e46e, inset 0 -4px 8px #17183e69, 0 4px 10px #070b3155;
+      padding: 7px 14px 7px 8px;
       text-align: left;
-      transition: transform .18s ease, box-shadow .18s ease;
     }
-    .episode-card:hover, .episode-card[aria-current="true"] { border-color: #367bce; background: linear-gradient(135deg, #124080, #092654); }
     .episode-number {
-      width: 40px;
-      height: 40px;
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
-      flex: 0 0 auto;
-      border: 1px solid #82e9e6;
+      border: 1px solid #c6f9ff50;
       border-radius: 50%;
-      color: #fffaff;
-      background:
-        radial-gradient(circle at 30% 22%, #3e88e4ed 0 4%, #2164b9a0 18%, transparent 42%),
-        linear-gradient(145deg, #1b5db4, #0c3679 64%, #061a41);
-      box-shadow: inset 0 2px 4px #70e9e4d9, inset 0 -4px 7px #28215d85, 0 2px 6px #080b3155;
-      font: .85rem var(--serif);
+      color: #e8fbff;
+      background: #041c367a;
+      font: 600 .74rem var(--sans);
+      font-variant-numeric: tabular-nums;
     }
-    .episode-card strong { display: block; font: .88rem var(--serif); }
-    .episode-card small { display: block; margin-top: 3px; color: var(--muted); font-size: .59rem; }
+    .episode-card strong { display: block; font: 600 .92rem/1.2 var(--serif); }
+    .episode-card small { display: block; margin-top: 3px; color: #c6ffef; font: 600 .66rem/1.15 var(--sans); }
+    .episode-card .episode-current { display: none; }
+    .episode-card[aria-current="true"] .episode-current { display: block; }
+    .episode-play-icon {
+      width: 9px;
+      height: 11px;
+      background: #e4fff5;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
 
     .character-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     .character-card {
@@ -663,7 +663,7 @@
     /* One deliberate corner system: sharp 4px edges for all boxed UI surfaces. */
     .glass, .series-card, .cast-card, .laurel, .player, .episode-info,
     .nav-button, .gloss-button, .modal, .character-card,
-    .episode-card, .contact-box {
+    .contact-box {
       border-radius: var(--radius-sharp);
       border-width:1px;
     }
@@ -671,7 +671,7 @@
 
     /* Classic glass finish: one quiet edge, translucent fill, soft lift. */
     .glass, .gloss-button, .player, .episode-info, .modal, .character-card,
-    .episode-card, .contact-box {
+    .contact-box {
       border:1px solid rgba(91,157,220,.12);
       box-shadow:0 12px 30px rgba(1,9,25,.28);
       -webkit-backdrop-filter:blur(14px) saturate(125%);
@@ -708,11 +708,11 @@
 
     /* Shared interaction states: a small lift and a cool blue glass response. */
     @media (hover:hover) and (pointer:fine) {
-      .nav-button, .episode-card, .character-card, .series-card, .cast-card,
+      .nav-button, .character-card, .series-card, .cast-card,
       .poster-button, .watch-button, .mobile-nav button, .sound-toggle {
         transition:transform .22s ease, border-color .22s ease, background-color .22s ease, box-shadow .22s ease, filter .22s ease;
       }
-      .nav-button:hover, .episode-card:hover, .character-card:hover,
+      .nav-button:hover, .character-card:hover,
       .watch-button:hover, .mobile-nav button:hover, .sound-toggle:hover {
         transform:translateY(-2px);
         border-color:rgba(95,176,255,.48);
@@ -729,7 +729,7 @@
       outline:2px solid rgba(102,190,255,.88);
       outline-offset:3px;
     }
-    .nav-button:active, .episode-card:active, .character-card:active,
+    .nav-button:active, .character-card:active,
     .poster-button:active, .mobile-nav button:active { transform:scale(.985); }
 
 
@@ -1005,7 +1005,7 @@ body { background:#061329; }
   box-shadow:none;
 }
 .brand { color:#e9f5ff; letter-spacing:.17em; text-shadow:0 1px 12px rgba(114,191,210,.15); }
-.glass,.left-rail > .glass,.series-card,.nav-button,.episode-info,.modal,.contact-box,.character-card,.episode-card {
+.glass,.left-rail > .glass,.series-card,.nav-button,.episode-info,.modal,.contact-box,.character-card {
   border:1px solid rgba(167,203,223,.2);
   border-radius:5px;
   background:linear-gradient(150deg,rgba(30,67,105,.34),rgba(4,19,45,.54) 65%);
@@ -1307,7 +1307,7 @@ body { font-size:14px; line-height:1.55; }
   .modal-heading { min-width:0; }
   #modalHeading { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .episode-list,.character-grid { gap:10px; }
-  .episode-card,.character-card {
+  .character-card {
     min-height:68px;
     border-color:rgba(167,208,225,.22);
     border-radius:7px;
@@ -1317,7 +1317,7 @@ body { font-size:14px; line-height:1.55; }
   /* Handheld reading scale: keep type adjustments with the layout they serve. */
   .series-copy p:not(.eyebrow) { font-size:.82rem; }
   .episode-info p:last-child { font-size:.78rem; }
-  .episode-card:active,.character-card:active { background:rgba(41,91,121,.52); }
+  .character-card:active { background:rgba(41,91,121,.52); }
 }
 @media (max-width:380px) {
   .modal { left:8px;right:8px; }
@@ -1327,17 +1327,17 @@ body { font-size:14px; line-height:1.55; }
   .mobile-nav svg { width:19px;height:19px; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .episode-card,.character-card { transition:none; }
+  .character-card { transition:none; }
 }
 
-/* The portfolio's glass capsule, recolored for Seafoam. */
-:is(.nav-rail .nav-button, .sound-toggle, .watch-button, .player-play-icon).pearl {
+/* Blue-green glass shared by navigation and playback controls. */
+:is(.nav-rail .nav-button, .episode-list .episode-card, .sound-toggle, .watch-button, .player-play-icon).pearl {
   --pearl-blue: #288cc7;
   --pearl-mint: #42c5a9;
   isolation: isolate;
   overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--pearl-radius, 10px);
   color: #fff;
   background:
     radial-gradient(ellipse at 0% 38%, var(--pearl-blue), transparent 64%) padding-box,
@@ -1345,7 +1345,7 @@ body { font-size:14px; line-height:1.55; }
     radial-gradient(ellipse at 46% 65%, #07192c, transparent 60%) padding-box,
     linear-gradient(115deg, #174b76, #132e4b 52%, #164a47) padding-box,
     linear-gradient(120deg, #d9f5ff, #79afd5 28%, #6d98b4 55%, #a8ead8 88%) border-box;
-  box-shadow: 0 4px 14px #020c1f75;
+  box-shadow: inset 0 1px 0 #ecffff80, inset 0 -2px 5px #25cebd32, 0 4px 14px #020c1f75;
   text-shadow: none;
   transition: filter .2s ease, scale .2s ease, box-shadow .2s ease;
 }
@@ -1357,9 +1357,11 @@ body { font-size:14px; line-height:1.55; }
   content: "";
   pointer-events: none;
   background:
-    radial-gradient(ellipse 5% 8% at 18% 4%, #fff 15%, #fff5 48%, transparent 80%),
-    linear-gradient(178deg, #eaffff80, #d6fff929 24%, transparent 45%);
+    radial-gradient(ellipse 19% 10% at 23% 1%, #fff 0%, #e7ffff88 32%, transparent 90%),
+    radial-gradient(ellipse 88% 76% at 39% -42%, #eaffffcf 0%, #cbffff58 80%, #c8fff83b 96%, transparent 100%),
+    radial-gradient(ellipse 48% 25% at 78% 108%, #8affdf72, transparent 94%);
 }
+.player-play-icon.pearl { --pearl-radius: 50%; }
 .sound-toggle.pearl, .watch-button.pearl { position: relative; }
 .sound-toggle.pearl { padding-inline: 12px; font-size: .72rem; }
 .watch-button.pearl {
@@ -1382,9 +1384,19 @@ body { font-size:14px; line-height:1.55; }
   --pearl-mint: #329d87;
   border-color: #c1ffef;
 }
+.episode-list .episode-card.pearl {
+  --pearl-blue: #287fb7;
+  --pearl-mint: #258d7b;
+}
+.episode-list .episode-card.pearl[aria-current="true"] {
+  --pearl-blue: #3495cd;
+  --pearl-mint: #37b79b;
+  border-color: #b8ffea;
+}
 .pearl:active { scale: .97; }
 @media (hover: hover) {
   :is(.nav-button, .watch-button, .sound-toggle).pearl:hover,
+  .episode-list .episode-card.pearl:hover,
   .player-poster:hover .player-play-icon.pearl {
     transform: none;
     filter: brightness(1.14);
@@ -1396,4 +1408,28 @@ body { font-size:14px; line-height:1.55; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pearl:active { scale: 1; }
+}
+
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cursor-trail i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 24%, white, #b6fff1 22%, #40d5ce99 50%, #227bba55 72%, #76ffdecc 95%);
+  box-shadow: 0 0 5px #55e8d680;
+  animation: trail-bubble .28s ease-out both;
+}
+@keyframes trail-bubble {
+  from { opacity: .9; transform: translate(-50%, -50%); }
+  to { opacity: 0; transform: translate(-50%, -7px) scale(.3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-trail { display: none; }
 }
