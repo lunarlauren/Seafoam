@@ -96,6 +96,28 @@
 
     const trailPreference = window.matchMedia("(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)");
     const cursorTrail = document.querySelector(".cursor-trail");
+    // The highlight follows the pointer only on glass controls. Newly opened files share this handler.
+    let litControl = null;
+    function clearGlassLight() {
+      if (!litControl) return;
+      litControl.style.removeProperty("--light-x");
+      litControl.style.removeProperty("--light-y");
+      litControl = null;
+    }
+
+    seafoamShell.addEventListener("pointermove", function (event) {
+      if (!trailPreference.matches || event.pointerType === "touch") return;
+      const control = event.target.closest(".pearl");
+      if (control !== litControl) clearGlassLight();
+      if (!control) return;
+      litControl = control;
+      const bounds = control.getBoundingClientRect();
+      control.style.setProperty("--light-x", (event.clientX - bounds.left) + "px");
+      control.style.setProperty("--light-y", (event.clientY - bounds.top) + "px");
+    }, { passive: true });
+    seafoamShell.addEventListener("pointerleave", clearGlassLight);
+    trailPreference.addEventListener("change", clearGlassLight);
+
     let lastTrailTime = -Infinity;
     let lastTrailX = -Infinity;
     let lastTrailY = -Infinity;
@@ -386,7 +408,7 @@
           '<p class="modal-lede">Tap a profile to open its description. Meet the five characters at the heart of the series.</p>' +
           '<div class="character-grid">' +
           characters.map(function (character, index) {
-            return '<button class="character-card gloss-button" type="button" data-character="' + index + '">' +
+            return '<button class="character-card gloss-button pearl" type="button" data-character="' + index + '">' +
               portraitMarkup(character) +
               '<span><strong>' + character.name + '</strong><small>Open character profile</small></span>' +
               '</button>';
@@ -436,8 +458,8 @@
         portraitMarkup(character).replace('class="portrait"', 'class="portrait character-portrait"') +
         '<div><p class="eyebrow">SEAFOAM PERSONNEL FILE</p><h2 class="modal-title">' + character.name + '</h2>' +
         '<div class="dossier-tabs" role="tablist" aria-label="' + character.name + ' file sections">' +
-        '<button class="dossier-tab is-active" type="button" data-file-tab="background" aria-selected="true">Background</button>' +
-        '<button class="dossier-tab" type="button" data-file-tab="details" aria-selected="false">Personal details</button></div>' +
+        '<button class="dossier-tab pearl is-active" type="button" data-file-tab="background" aria-selected="true">Background</button>' +
+        '<button class="dossier-tab pearl" type="button" data-file-tab="details" aria-selected="false">Personal details</button></div>' +
         '<div class="dossier-content" id="dossierContent"><p class="about-copy">' + character.bio + '</p></div></div></div>';
       focusModalHeading();
       modalBody.querySelector("#backToCharacters").addEventListener("click", function () {
@@ -487,6 +509,7 @@
       if (videoStarted) {
         videoFrame.src = episodeEmbedUrl(episode);
       } else {
+        playVideoButton.style.setProperty("--poster-image", "none");
         videoPoster.dataset.fallback = "";
         videoPoster.classList.remove("is-unavailable");
         videoPoster.src = episode.poster || "https://i.ytimg.com/vi/" + episode.videoId + "/maxresdefault.jpg";
@@ -502,11 +525,16 @@
       playChime();
     }
 
-    videoPoster.addEventListener("load", function () {
-      videoPoster.classList.toggle("is-unavailable", videoPoster.naturalWidth <= 120);
-    });
+    function syncPosterLens() {
+      const available = videoPoster.naturalWidth > 120;
+      videoPoster.classList.toggle("is-unavailable", !available);
+      playVideoButton.style.setProperty("--poster-image", available ? 'url("' + videoPoster.currentSrc + '")' : "none");
+    }
+    videoPoster.addEventListener("load", syncPosterLens);
+    if (videoPoster.complete) syncPosterLens();
 
     videoPoster.addEventListener("error", function () {
+      playVideoButton.style.setProperty("--poster-image", "none");
       if (videoPoster.dataset.fallback) {
         videoPoster.classList.add("is-unavailable");
         return;

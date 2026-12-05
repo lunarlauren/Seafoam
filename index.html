@@ -60,10 +60,18 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=sea-glass-1">
+  <link rel="stylesheet" href="./styles.css?v=liquid-glass-1">
 
 </head>
 <body>
+  <svg class="glass-filters" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="glass-rim" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage href="./assets/glass-rim.png" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="normals"/>
+        <feDisplacementMap in="SourceGraphic" in2="normals" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
   <div class="cursor-trail" aria-hidden="true"></div>
   <div class="shell">
     <div class="ambient-video" id="ambientVideo" aria-hidden="true"></div>
@@ -85,7 +93,7 @@
         <div class="player" id="player">
           <button class="player-poster" id="playVideo" type="button" aria-label="Play Seafoam episode 5: The Moon: Reversed">
             <img id="videoPoster" src="./assets/episode-05.webp" alt="" fetchpriority="high" decoding="async">
-            <span class="player-play-icon pearl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5 19 12 8 18.5v-13Z" fill="currentColor"/></svg><span>Play episode</span></span>
+            <span class="player-play-icon pearl" aria-hidden="true"><span class="poster-lens"></span><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5 19 12 8 18.5v-13Z" fill="currentColor"/></svg><span>Play episode</span></span>
           </button>
           <iframe id="videoFrame" title="Seafoam Episode 5 — The Moon: Reversed" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
           <p class="player-message" id="playerMessage" hidden></p>
@@ -115,7 +123,7 @@
           <button class="nav-button pearl" type="button" data-panel="social" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Social</strong><small>Instagram gallery</small></span></button>
           <button class="nav-button pearl" type="button" data-panel="contact" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Contact</strong><small>Follow the project</small></span></button>
         </nav>
-        <button class="mobile-laurel glass" id="openPoster" type="button">
+        <button class="mobile-laurel glass pearl" id="openPoster" type="button">
           <img src="./best-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
           <span><strong>Festival poster</strong><small>View the award poster</small></span>
           <svg class="mobile-laurel-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -124,16 +132,16 @@
     </main>
 
     <nav class="mobile-nav" aria-label="Seafoam navigation">
-      <button class="gloss-button" type="button" data-panel="episodes" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>Episodes</button>
-      <button class="gloss-button" type="button" data-panel="characters" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5M16 7a2.5 2.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Cast</button>
-      <button class="gloss-button" type="button" data-panel="social" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" stroke="currentColor" stroke-width="1.6"/></svg>Social</button>
-      <button class="gloss-button" type="button" data-panel="contact" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.6"/></svg>Contact</button>
+      <button class="gloss-button pearl" type="button" data-panel="episodes" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>Episodes</button>
+      <button class="gloss-button pearl" type="button" data-panel="characters" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5M16 7a2.5 2.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Cast</button>
+      <button class="gloss-button pearl" type="button" data-panel="social" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" stroke="currentColor" stroke-width="1.6"/></svg>Social</button>
+      <button class="gloss-button pearl" type="button" data-panel="contact" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.6"/></svg>Contact</button>
     </nav>
 
     <section class="modal" id="infoModal" role="dialog" aria-modal="false" aria-labelledby="modalHeading" hidden>
       <header class="modal-header" id="modalHandle">
         <span class="modal-heading"><span class="drag-mark" aria-hidden="true">⋮⋮</span><span id="modalHeading">Seafoam information</span></span>
-        <button class="modal-close gloss-button" id="closeModal" type="button" aria-label="Close information window">×</button>
+        <button class="modal-close gloss-button pearl" id="closeModal" type="button" aria-label="Close information window">×</button>
       </header>
       <div class="modal-body" id="modalBody"></div>
     </section>
@@ -141,6 +149,6 @@
     <footer class="footer">Created by Laur3n · SEAFOAM · An independent animated sci-fantasy romance web series · <span id="year"></span></footer>
   </div>
 
-  <script src="./app.js?v=profile-chime" defer></script>
+  <script src="./app.js?v=liquid-glass-1" defer></script>
 </body>
 </html>

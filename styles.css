@@ -1328,22 +1328,6 @@ body { font-size:14px; line-height:1.55; }
   .character-card { transition:none; }
 }
 
-/* Frosted controls pick up the color of the ocean or artwork beneath them. */
-:is(.nav-rail .nav-button, .episode-list .episode-card, .sound-toggle, .watch-button, .player-play-icon).pearl {
-  --control-tint: rgba(16, 50, 62, .55);
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid var(--glass-edge);
-  border-radius: var(--pearl-radius, 5px);
-  color: #f4fffd;
-  background: linear-gradient(125deg, #bdffec1b, transparent 48%, #5dd3dd12), var(--control-tint);
-  box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: var(--glass-filter);
-  backdrop-filter: var(--glass-filter);
-  text-shadow: none;
-  transition: background-color .18s, border-color .18s, scale .18s;
-}
-.player-play-icon.pearl { --pearl-radius: 50%; }
 .sound-toggle.pearl, .watch-button.pearl { position: relative; }
 .sound-toggle.pearl { padding-inline: 12px; font-size: .72rem; }
 .watch-button.pearl {
@@ -1371,7 +1355,7 @@ body { font-size:14px; line-height:1.55; }
   .player-poster:hover .player-play-icon.pearl {
     transform: none;
     border-color: #b7fce1b0;
-    background-color: #30645fbb;
+    --control-tint: #194f5bb0;
   }
 }
 @media (pointer: coarse) {
@@ -1407,11 +1391,11 @@ body { font-size:14px; line-height:1.55; }
 
 /* The screening room uses the same chrome on the masthead, player and archive. */
 :root {
-  --pearl-radius: 4px;
+  --pearl-radius: 8px;
   --frame-line: #75c2c789;
   --glass-edge: rgba(180, 244, 231, .30);
   --glass-filter: blur(18px) saturate(120%);
-  --glass-shadow: inset 0 1px #e3fff516, 0 8px 24px #000c181f;
+  --glass-shadow: inset 0 1px #e3fff533, inset 0 -1px #66d7c11f, 0 8px 24px #000c1833;
   --glass-panel: linear-gradient(130deg, #97d8de16, transparent 50%, #36baab12), rgba(4, 22, 34, .55);
 }
 .topbar {
@@ -1501,8 +1485,8 @@ body { font-size:14px; line-height:1.55; }
 .bar-grip { flex: 1; height: 1px; background: linear-gradient(90deg,#b1eae543,transparent); }
 .stage .player { border: 0; border-radius: 0; aspect-ratio: 16 / 9; max-height: none; box-shadow: none; }
 .player-poster .player-play-icon.pearl {
-  --pearl-radius: 4px;
-  bottom: clamp(10px,2vw,24px); left: clamp(10px,2vw,24px);
+  --pearl-radius: 8px;
+  bottom: var(--play-inset); left: var(--play-inset);
   width: auto; height: 40px; padding: 0 14px 0 10px;
   display: inline-flex; gap: 6px;
   font-size: .95rem;
@@ -1572,8 +1556,100 @@ body { font-size:14px; line-height:1.55; }
   box-shadow: none;
 }
 .modal .dossier-tab.is-active { background: #70c9b42c; border-color: #a3e4d997; }
-.player-poster .player-play-icon.pearl { --control-tint: rgba(6, 32, 44, .72); }
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root { --glass-panel: #0b2433ed; }
   .nav-rail .nav-button.pearl, .mobile-nav { background-color: #102c3a; }
+}
+
+/* Liquid glass. The displacement map bends the backdrop near the edges;
+   the text and icons sit on the undistorted front face. */
+.glass-filters { position: absolute; overflow: hidden; pointer-events: none; }
+.shell .pearl {
+  --control-tint: rgba(10, 44, 56, .66);
+  --light-x: 24%;
+  --light-y: 0%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f3fffe;
+  border: 1px solid #b4f0e45e;
+  border-radius: var(--pearl-radius);
+  background:
+    radial-gradient(ellipse 65px 34px at var(--light-x) var(--light-y), #dbfffa26, transparent),
+    linear-gradient(115deg, #80b7f426, transparent 45%, #63e0bb1f), var(--control-tint);
+  box-shadow: inset 0 1px 2px #efffff25, inset 0 -2px 5px #64d8c41f, 0 3px 10px #010b153d;
+  -webkit-backdrop-filter: blur(3px) saturate(140%);
+  backdrop-filter: blur(3px) saturate(140%);
+  text-shadow: 0 1px 2px #01121b80;
+}
+@supports (backdrop-filter: url("#glass-rim")) {
+  .shell .pearl { backdrop-filter: url("#glass-rim") blur(1px) saturate(140%); }
+}
+/* Only the thin rim receives the bright reflection. */
+.pearl::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68px 28px at var(--light-x) var(--light-y), #f1fffd, transparent),
+    linear-gradient(145deg, #c0fff3af, #8adae92b 28%, transparent 52%, #96efce99 86%, #e4fff5c2);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.shell .pearl:is([aria-pressed="true"],[aria-selected="true"],[aria-current="true"]) {
+  --control-tint: #195e5bbd;
+  border-color: #b5ffe3b8;
+}
+.shell .pearl:focus-visible { outline: 2px solid #c6fff0; outline-offset: 2px; }
+.player-poster { --play-inset: clamp(10px,2vw,24px); container-type: size; }
+.player-poster .player-play-icon.pearl {
+  position: absolute;
+  --pearl-radius: 9px;
+  --control-tint: #0b384d80;
+  font-weight: 600;
+}
+/* Reproject the active poster at the same crop, then magnify it inside the play lens. */
+.poster-lens {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: scale(1.16);
+  overflow: hidden;
+}
+.poster-lens::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--play-inset) - 1px);
+  bottom: calc(-1 * var(--play-inset) - 1px);
+  width: 100cqw;
+  height: 100cqh;
+  background: var(--poster-image, none) center / cover no-repeat;
+}
+.poster-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at var(--light-x) var(--light-y), #d7fff735, transparent 58%),
+    linear-gradient(120deg, #0865818a, #042735a8 55%, #226b60a8);
+}
+.stage, .collection .series-copy, .modal, .mobile-nav {
+  box-shadow: var(--glass-shadow);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .shell .pearl, .stage, .collection .series-copy, .modal, .mobile-nav {
+    background: #102c38;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .poster-lens, .pearl::after { display: none; }
+}
+@media (forced-colors: active) {
+  .pearl::after, .poster-lens { display: none; }
 }
