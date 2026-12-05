@@ -410,7 +410,7 @@
         modalBody.innerHTML =
           '<h2 class="modal-title">Follow the project</h2>' +
           '<p class="modal-lede">Watch new episodes and follow the art behind Seafoam.</p>' +
-          '<div class="contact-box"><p>Created by Lauren Leven · Aphros Animation</p>' +
+          '<div class="contact-box"><p>Created by Laur3n · Aphros Animation</p>' +
           '<a class="contact-link" href="https://www.youtube.com/@AphrosAnimation" target="_blank" rel="noopener">YouTube</a>' +
           '<a class="contact-link" href="https://www.instagram.com/aphrosanimation/" target="_blank" rel="noopener">Instagram</a></div>';
       }
@@ -418,9 +418,9 @@
       if (name === "about") {
         modalBody.innerHTML =
           '<h2 class="modal-title">About Seafoam</h2>' +
-          '<p class="modal-lede">An animated sci-fantasy romance web series created by Lauren Leven.</p>' +
+          '<p class="modal-lede">An animated sci-fantasy romance web series created by Laur3n.</p>' +
           '<p class="about-copy">Taken from Earth, Alex finds a berth on a ship divided by conflicting alliances. She grows close to Yunoire, a stowaway, and starts to think of the crew as her own. When a favor for one friend means betraying another, Alex has to decide what she owes the people who gave her a home.</p>' +
-          '<div class="fact-list"><span class="fact">Original animation</span><span class="fact">Sci-fantasy</span><span class="fact">Created by Lauren Leven</span></div>';
+          '<div class="fact-list"><span class="fact">Original animation</span><span class="fact">Sci-fantasy</span><span class="fact">Created by Laur3n</span></div>';
       }
     }
 

@@ -1458,9 +1458,10 @@ body { font-size:14px; line-height:1.55; }
 .brand { gap: 12px; }
 .brand-logo { width: clamp(40px, 5vw, 64px); height: auto; }
 .wordmark {
-  font: italic 700 clamp(2.6rem, 5.4vw, 5.2rem)/1 Oswald, "Arial Narrow", sans-serif;
+  flex: none;
+  font: 700 clamp(2.6rem, 5.4vw, 5.2rem)/1.16 Oswald, "Arial Narrow", sans-serif;
   letter-spacing: -.048em;
-  padding-right: .12em;
+  padding-inline: .03em .06em;
   color: #d4fff6;
   background: linear-gradient(#fff 14%, #bee9ef 46%, #71b6cb 50%, #c4fff1 86%);
   background-clip: text;
