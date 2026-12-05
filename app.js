@@ -227,7 +227,7 @@
         initials: "Y",
         color: "linear-gradient(145deg,#0c3478,#061936)",
         image: "./yunoire.webp",
-        bio: "A Kir from the world Alex wakes up in. As they grow closer, Yunoire helps Alex see a side of this unfamiliar world she might have missed.",
+        bio: "Yunoire is a stowaway aboard the ship and one of Alex’s first friends far from Earth. Their bond deepens as the crew’s loyalties pull in different directions.",
         birthday: "February 27",
         zodiac: "Pisces",
         bloodType: "AB+",
@@ -419,7 +419,7 @@
         modalBody.innerHTML =
           '<h2 class="modal-title">About Seafoam</h2>' +
           '<p class="modal-lede">An animated sci-fantasy romance web series created by Lauren Leven.</p>' +
-          '<p class="about-copy">Taken from Earth, Alex finds a berth on a ship where everyone knows the rules except her. She grows close to Yunoire and starts to think of the crew as her own. By the time a favor begins to feel like a debt, saying no could cost her the place she’s come to call home.</p>' +
+          '<p class="about-copy">Taken from Earth, Alex finds a berth on a ship divided by conflicting alliances. She grows close to Yunoire, a stowaway, and starts to think of the crew as her own. When a favor for one friend means betraying another, Alex has to decide what she owes the people who gave her a home.</p>' +
           '<div class="fact-list"><span class="fact">Original animation</span><span class="fact">Sci-fantasy</span><span class="fact">Created by Lauren Leven</span></div>';
       }
     }
