@@ -393,7 +393,10 @@
           }).join("") +
           '</div>';
         modalBody.querySelectorAll("[data-character]").forEach(function (button) {
-          button.addEventListener("click", function () { renderCharacter(Number(button.dataset.character)); });
+          button.addEventListener("click", function () {
+            renderCharacter(Number(button.dataset.character));
+            playChime();
+          });
         });
       }
 
@@ -440,6 +443,7 @@
       modalBody.querySelector("#backToCharacters").addEventListener("click", function () {
         renderPanel("characters");
         focusModalHeading();
+        playChime();
       });
       modalBody.querySelectorAll("[data-file-tab]").forEach(function (button) {
         button.addEventListener("click", function () {
@@ -452,6 +456,7 @@
                 '<div><dt>Blood type</dt><dd>' + character.bloodType + '</dd></div>' +
               '</dl>'
             : '<p class="about-copy">' + character.bio + '</p>';
+          playChime();
         });
       });
     }
