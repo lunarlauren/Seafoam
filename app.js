@@ -197,7 +197,7 @@
         initials: "A",
         color: "linear-gradient(145deg,#0c3478,#061936)",
         image: "./alex.webp",
-        bio: "Taken from Earth and pulled into F.A.T.E. Labs’ experiment, Alex has to decide which of her new allies she can trust.",
+        bio: "Taken far from Earth, Alex wants answers about how she got here. Aboard a ship full of strangers, she has to decide who she can trust.",
         birthday: "March 28",
         zodiac: "Aries",
         bloodType: "O−",
@@ -207,7 +207,7 @@
         initials: "Y",
         color: "linear-gradient(145deg,#0c3478,#061936)",
         image: "./yunoire.webp",
-        bio: "A Kir from the strange world Alex wakes up on. Her growing bond with Alex offers a glimpse of life beyond the experiment.",
+        bio: "A Kir from the world Alex wakes up in. As they grow closer, Yunoire helps Alex see a side of this unfamiliar world she might have missed.",
         birthday: "February 27",
         zodiac: "Pisces",
         bloodType: "AB+",
@@ -217,7 +217,7 @@
         initials: "J",
         color: "linear-gradient(145deg,#0c3478,#061936)",
         image: "./jack.webp",
-        bio: "Jack is the crew’s one normal guy. He takes life aboard the ship one day at a time and deals with whatever’s in front of him.",
+        bio: "Jack is a steady ally to Alex aboard the ship. When things get rough, she knows she can count on him.",
         birthday: "May 7",
         zodiac: "Taurus",
         bloodType: "O+",
@@ -397,7 +397,7 @@
         modalBody.innerHTML =
           '<h2 class="modal-title">About Seafoam</h2>' +
           '<p class="modal-lede">An animated sci-fantasy romance web series created by Lauren Leven.</p>' +
-          '<p class="about-copy">After being taken from Earth, Alex wakes in a world shaped by the sea and caught inside F.A.T.E. Labs’ experiment. As she searches for answers, her growing connection with Yunoire deepens the stakes of uncertain alliances and simulated choices. Seafoam is an original animated sci-fantasy romance about identity, trust, and choosing your own future. If you enjoy indie animation, imaginative storytelling, and creator-led series, explore the episodes and meet the cast.</p>' +
+          '<p class="about-copy">Alex wakes far from Earth in a world shaped by the sea. Aboard a ship with a crew she barely knows, she looks for answers and finds herself drawn to Yunoire.</p>' +
           '<div class="fact-list"><span class="fact">Original animation</span><span class="fact">Sci-fantasy</span><span class="fact">Created by Lauren Leven</span></div>';
       }
     }
