@@ -5,6 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" href="./assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
   <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
   <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <meta name="theme-color" content="#07142c">
@@ -58,7 +60,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=oswald-20261205">
+  <link rel="stylesheet" href="./styles.css?v=screening-room-1">
 
 </head>
 <body>
@@ -68,41 +70,22 @@
     <header class="topbar">
       <button class="brand" id="homeButton" type="button" aria-label="Return to the featured episode">
         <img class="brand-logo" src="./assets/aphros-animation-white.webp" width="36" height="36" alt="">
-        SEAFOAM
+        <span class="wordmark">SEAFOAM</span>
       </button>
+      <div class="mast-orbit" aria-hidden="true"><i></i><b></b></div>
       <div class="top-actions">
-        <span class="status"><i class="status-dot"></i>Sci-fantasy romance</span>
+        <span class="status"><i class="status-dot"></i>Animated sci-fantasy romance</span>
         <button class="sound-toggle pearl" id="soundToggle" type="button" aria-pressed="false" title="Turn interface sounds on or off">Sound: off</button>
       </div>
     </header>
 
     <main class="layout">
-      <aside class="rail left-rail" aria-label="Seafoam information">
-        <section class="glass series-card">
-          <button type="button" data-panel="about" aria-label="Open About Seafoam">
-            <img class="series-logo" src="./assets/aphros-animation-white.webp" width="58" height="58" alt="" decoding="async">
-            <span class="series-name">SEAFOAM</span>
-            <span class="series-caption">A story beneath the surface · About</span>
-            <span class="series-summary">Far from Earth, Alex grows close to Yunoire, a stowaway on a ship divided by conflicting alliances. A favor for one friend can mean betraying another.</span>
-          </button>
-        </section>
-        <button class="glass cast-card gloss-button" type="button" data-panel="characters" aria-label="Open character profiles">
-          <span class="section-label">Meet the cast</span>
-          <span class="cast-icons" aria-label="Five characters">
-            <span class="cast-icon"><img src="./alex.webp" alt="" loading="lazy" decoding="async"></span><span class="cast-icon"><img src="./yunoire.webp" alt="" loading="lazy" decoding="async"></span><span class="cast-icon"><img src="./jack.webp" alt="" loading="lazy" decoding="async"></span><span class="cast-icon"><img src="./charlotte.webp" alt="" loading="lazy" decoding="async"></span><span class="cast-icon"><img src="./apollo.webp" alt="" loading="lazy" decoding="async"></span>
-          </span>
-          <span class="cast-hint">Open a character profile</span>
-        </button>
-        <figure class="glass laurel">
-          <button class="poster-button" id="openPoster" type="button" aria-label="View Best Poster larger"><img src="./best-poster.webp" alt="Seafoam Best Poster award" loading="lazy" decoding="async"></button>
-        </figure>
-      </aside>
-
       <section class="stage" aria-label="Seafoam video player">
+        <div class="screen-bar"><span class="screen-light" aria-hidden="true"></span> Screening room <span class="bar-grip" aria-hidden="true"></span></div>
         <div class="player" id="player">
           <button class="player-poster" id="playVideo" type="button" aria-label="Play Seafoam episode 5: The Moon: Reversed">
             <img id="videoPoster" src="./assets/episode-05.webp" alt="" fetchpriority="high" decoding="async">
-            <span class="player-play-icon pearl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5 19 12 8 18.5v-13Z" fill="currentColor"/></svg></span>
+            <span class="player-play-icon pearl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5 19 12 8 18.5v-13Z" fill="currentColor"/></svg><span>Play episode</span></span>
           </button>
           <iframe id="videoFrame" title="Seafoam Episode 5 — The Moon: Reversed" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
           <p class="player-message" id="playerMessage" hidden></p>
@@ -116,33 +99,28 @@
           <button class="watch-button pearl" id="openEpisodes" type="button" data-panel="episodes" aria-haspopup="dialog">All episodes <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </section>
 
+      </section>
+      <aside class="collection" aria-label="Explore the series">
         <section class="series-copy" aria-labelledby="seriesCopyTitle">
-          <p class="eyebrow">Independent animated web series</p>
+          <div class="section-rule"><p class="eyebrow">The series</p></div>
           <h2 id="seriesCopyTitle">Far from Earth</h2>
           <p>Taken from Earth, Alex finds a berth on a ship divided by conflicting alliances. She grows close to Yunoire, a stowaway, and starts to think of the crew as her own. When a favor for one friend means betraying another, Alex has to decide what she owes the people who gave her a home.</p>
+          <button type="button" class="about-link" data-panel="about">About Seafoam <span aria-hidden="true">↗</span></button>
         </section>
-
-      </section>
-
-      <button class="glass gloss-button mobile-series-intro" type="button" data-panel="about">
-        <span class="mobile-series-intro-copy">
-          <strong>About Seafoam</strong>
-          <small>Far from Earth, Alex grows close to Yunoire, a stowaway on a ship divided by conflicting alliances. A favor for one friend can mean betraying another.</small>
-        </span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-
-      <nav class="rail nav-rail" aria-label="Explore Seafoam">
-        <button class="nav-button pearl" type="button" data-panel="episodes" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg></span><span><strong>Episodes</strong><small>Watch & explore</small></span></button>
-        <button class="nav-button pearl" type="button" data-panel="characters" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5M16 7a2.5 2.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><strong>Characters</strong><small>Meet the cast</small></span></button>
-        <button class="nav-button pearl" type="button" data-panel="social" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Social</strong><small>Instagram gallery</small></span></button>
-        <button class="nav-button pearl" type="button" data-panel="contact" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Contact</strong><small>Follow the project</small></span></button>
-       </nav>
-      <button class="mobile-laurel glass" id="mobileOpenPoster" type="button">
-        <img src="./best-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <span><strong>Festival Laurel</strong><small>View the award poster</small></span>
-        <svg class="mobile-laurel-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
+        <nav class="rail nav-rail" aria-label="Explore Seafoam">
+          <button class="nav-button pearl" type="button" data-panel="episodes" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg></span><span><strong>Episodes</strong><small>Watch & explore</small></span></button>
+          <button class="nav-button pearl" type="button" data-panel="characters" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5M16 7a2.5 2.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><strong>Characters</strong><small>Meet the cast</small></span><span class="cast-icons" aria-label="Five characters">
+              <span class="cast-icon"><img src="./alex.webp" alt="" loading="lazy" decoding="async"></span><span class="cast-icon"><img src="./yunoire.webp" alt="" loading="lazy" decoding="async"></span><span class="cast-icon"><img src="./jack.webp" alt="" loading="lazy" decoding="async"></span><span class="cast-icon"><img src="./charlotte.webp" alt="" loading="lazy" decoding="async"></span><span class="cast-icon"><img src="./apollo.webp" alt="" loading="lazy" decoding="async"></span>
+            </span></button>
+          <button class="nav-button pearl" type="button" data-panel="social" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Social</strong><small>Instagram gallery</small></span></button>
+          <button class="nav-button pearl" type="button" data-panel="contact" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Contact</strong><small>Follow the project</small></span></button>
+        </nav>
+        <button class="mobile-laurel glass" id="openPoster" type="button">
+          <img src="./best-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span><strong>Festival poster</strong><small>View the award poster</small></span>
+          <svg class="mobile-laurel-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </aside>
     </main>
 
     <nav class="mobile-nav" aria-label="Seafoam navigation">
@@ -163,6 +141,6 @@
     <footer class="footer">Created by Lauren Leven · SEAFOAM · An independent animated sci-fantasy romance web series · <span id="year"></span></footer>
   </div>
 
-  <script src="./app.js?v=stowaway-20261205" defer></script>
+  <script src="./app.js?v=screening-room-1" defer></script>
 </body>
 </html>

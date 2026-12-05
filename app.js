@@ -529,7 +529,6 @@
     });
     document.querySelector("#closeModal").addEventListener("click", closePanel);
     document.querySelector("#openPoster").addEventListener("click", openPoster);
-    document.querySelector("#mobileOpenPoster").addEventListener("click", openPoster);
     document.querySelector("#soundToggle").addEventListener("click", function (event) {
       soundEnabled = !soundEnabled;
       event.currentTarget.setAttribute("aria-pressed", String(soundEnabled));
