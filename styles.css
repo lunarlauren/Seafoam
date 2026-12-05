@@ -1,3 +1,11 @@
+@font-face {
+  font-family: Oswald;
+  src: url("./assets/fonts/oswald-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+}
+
     /* COLOR GUIDE: edit these values to change the site's main palette. */
     :root {
       color-scheme: dark;
@@ -21,8 +29,7 @@
       --space-2: 8px;
       --space-3: 12px;
       --space-4: 16px;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: "Trebuchet MS", Arial, sans-serif;
+      --site-font: Oswald, "Arial Narrow", Arial, sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -36,7 +43,7 @@
       overflow-x: hidden;
       color: var(--text);
       background-color: #07142c;
-      font: 14px/1.45 var(--sans);
+      font: 14px/1.45 var(--site-font);
     }
 
     .ambient-video {
@@ -109,7 +116,7 @@
       border: 0;
       padding: 0;
       background: transparent;
-      font: 1.16rem var(--serif);
+      font: 1.16rem var(--site-font);
       letter-spacing: .16em;
     }
     .brand-logo {
@@ -191,7 +198,7 @@
     .series-card:has(button:hover) { box-shadow:0 14px 32px rgba(29,111,205,.22) !important; }
     .series-logo { display: block; width: 58px; height: 58px; object-fit: contain; }
     .series-summary { max-width: 30ch; margin: 8px 0 0; color: rgba(227,239,255,.82); font-size: .68rem; line-height: 1.5; }
-    .series-name { display: block; margin-top: 8px; font: 1.1rem var(--serif); letter-spacing: .16em; }
+    .series-name { display: block; margin-top: 8px; font: 1.1rem var(--site-font); letter-spacing: .16em; }
     .series-caption { display: block; margin-top: 2px; color: var(--muted); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; }
     .section-label {
       margin: 0 0 9px;
@@ -214,7 +221,7 @@
       border-radius: var(--radius-sharp);
       color: #211d43;
       background: linear-gradient(145deg, rgba(31,94,188,.62), transparent 34%), var(--icon-color);
-      font: 1rem var(--serif);
+      font: 1rem var(--site-font);
       box-shadow: 0 2px 7px rgba(1, 9, 25, .32);
       transition: transform .18s ease, box-shadow .18s ease;
     }
@@ -338,7 +345,7 @@
     }
     .episode-info-copy { min-width: 0; }
     .eyebrow { margin: 0 0 4px; color: var(--aqua); font-size: .6rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-    .episode-info h1 { margin: 0; font: clamp(1.2rem, 2.3vw, 1.8rem)/1.08 var(--serif); }
+    .episode-info h1 { margin: 0; font: clamp(1.2rem, 2.3vw, 1.8rem)/1.08 var(--site-font); }
     .episode-info p:last-child { margin: 5px 0 0; color: var(--muted); font-size: .85rem; }
     .watch-button {
       --button-tint: var(--violet);
@@ -384,7 +391,7 @@
       box-shadow: 0 5px 14px rgba(3,13,35,.28);
     }
     .nav-icon svg { width: 19px; }
-    .nav-button strong { display: block; font: 1rem var(--serif); }
+    .nav-button strong { display: block; font: 1rem var(--site-font); }
     .nav-button small { display: block; margin-top: 2px; color: var(--muted); font-size: .59rem; }
     .nav-button:nth-child(1) { --accent: var(--aqua); }
     .nav-button:nth-child(2) { --accent: var(--pink); }
@@ -434,8 +441,8 @@
       user-select: none;
     }
     .modal-header:active { cursor: grabbing; }
-    .modal-heading { display: flex; align-items: center; gap: 9px; font: 1rem var(--serif); }
-    .drag-mark { color: var(--aqua); font: 1rem var(--sans); letter-spacing: -.1em; }
+    .modal-heading { display: flex; align-items: center; gap: 9px; font: 1rem var(--site-font); }
+    .drag-mark { color: var(--aqua); font: 1rem var(--site-font); letter-spacing: -.1em; }
     .modal-close {
       width: 32px;
       height: 32px;
@@ -454,7 +461,7 @@
     .modal-body::-webkit-scrollbar-thumb { border:2px solid rgba(8,27,58,.78); border-radius:99px; background:linear-gradient(180deg,#174d9c,#0b3473 55%,#061b43); box-shadow:0 0 9px rgba(65,166,255,.24); }
     .poster-view { display:block; width:100%; height:auto; max-height:calc(100svh - 170px); object-fit:contain; margin:auto; border-radius: var(--radius-sharp); }
     .modal:has(.poster-view) { width:min(820px,calc(100vw - 28px)); }
-    .modal-title { margin: 0; font: 1.55rem/1.1 var(--serif); }
+    .modal-title { margin: 0; font: 1.55rem/1.1 var(--site-font); }
     .modal-lede { margin: 6px 0 14px; color: var(--muted); font-size: .76rem; }
     .modal-note { margin: 12px 0 0; color: var(--muted); font-size: .68rem; }
 
@@ -479,11 +486,11 @@
       border-radius: 50%;
       color: #e8fbff;
       background: #041c367a;
-      font: 600 .74rem var(--sans);
+      font: 600 .74rem var(--site-font);
       font-variant-numeric: tabular-nums;
     }
-    .episode-card strong { display: block; font: 600 .92rem/1.2 var(--serif); }
-    .episode-card small { display: block; margin-top: 3px; color: #c6ffef; font: 600 .66rem/1.15 var(--sans); }
+    .episode-card strong { display: block; font: 600 .92rem/1.2 var(--site-font); }
+    .episode-card small { display: block; margin-top: 3px; color: #c6ffef; font: 600 .66rem/1.15 var(--site-font); }
     .episode-card .episode-current { display: none; }
     .episode-card[aria-current="true"] .episode-current { display: block; }
     .episode-play-icon {
@@ -520,19 +527,19 @@
       color: white;
       background: linear-gradient(145deg, rgba(24,79,160,.34), rgba(5,19,47,.9)), var(--portrait-bg);
       box-shadow: 0 3px 10px rgba(0, 6, 19, .3);
-      font: 1.3rem var(--serif);
+      font: 1.3rem var(--site-font);
     }
     .portrait img { width:100%; height:100%; object-fit:cover; object-position:center 8%; transform:none; }
     .portrait img[alt="Yunoire"] { object-position:center 4%; }
     .portrait img[alt="Charlotte"] { object-position:center 10%; }
     .portrait img[alt="Apollo"] { object-position:center 7%; }
     .character-detail .portrait { width: 132px; height: 146px; }
-    .character-card strong { display: block; font: .95rem var(--serif); }
+    .character-card strong { display: block; font: .95rem var(--site-font); }
     .character-card small { display: block; margin-top: 4px; color: var(--muted); font-size: .62rem; line-height: 1.4; }
 
     .social-link, .contact-link { color: var(--aqua); text-decoration: underline; text-underline-offset: 3px; }
     button.social-link { display:inline-flex; align-items:center; min-height:34px; margin:0; padding:6px 10px; border:1px solid rgba(150,210,255,.45); border-radius: var(--radius-sharp); background:rgba(30,81,130,.28); text-decoration:none; cursor:pointer; }
-    .about-copy { max-width: 60ch; color: #e9e4f8; font: 1.05rem/1.6 var(--serif); }
+    .about-copy { max-width: 60ch; color: #e9e4f8; font: 1.05rem/1.6 var(--site-font); }
     .fact-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
     .fact { border: 1px solid var(--line); border-radius: var(--radius-sharp); padding: 6px 9px; color: var(--aqua); font-size: .61rem; }
     .character-detail { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 16px; margin-top: 14px; }
@@ -576,7 +583,7 @@
         border-color:rgba(91,157,220,.24);
       }
       .mobile-series-intro-copy { min-width:0; }
-      .mobile-series-intro strong { display:block; font:1rem/1.2 var(--serif); }
+      .mobile-series-intro strong { display:block; font:1rem/1.2 var(--site-font); }
       .mobile-series-intro small { display:block; margin-top:4px; color:var(--muted); font-size:.65rem; line-height:1.45; }
       .mobile-series-intro svg { width:18px; height:18px; flex:0 0 auto; color:#81c8ff; }
       .mobile-laurel { display:flex; flex:0 0 auto; align-items:center; gap:12px; width:100%; margin:12px auto 16px; padding:10px; text-align:left; color:var(--text); background:rgba(8,22,48,.48); border:1px solid rgba(91,157,220,.24); }
@@ -771,13 +778,13 @@
 
 /* Character archive dossier sections */
 .dossier-tabs { display:flex; gap:7px; margin:12px 0 10px; }
-.dossier-tab { border:1px solid rgba(75,157,247,.42); border-radius: var(--radius-sharp); padding:7px 10px; color:var(--muted); background:linear-gradient(145deg,#0b2d68,#061936); font:600 .68rem var(--sans); cursor:pointer; }
+.dossier-tab { border:1px solid rgba(75,157,247,.42); border-radius: var(--radius-sharp); padding:7px 10px; color:var(--muted); background:linear-gradient(145deg,#0b2d68,#061936); font:600 .68rem var(--site-font); cursor:pointer; }
 .dossier-tab.is-active { color:var(--text); border-color:#3984e8; background:linear-gradient(145deg,#124080,#092654); }
 .dossier-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0; }
 .dossier-facts div { padding:10px; border:1px solid rgba(75,157,247,.28); border-radius: var(--radius-sharp); background:linear-gradient(145deg,rgba(11,45,104,.78),rgba(6,25,54,.92)); }
 .dossier-facts dt { color:var(--aqua); font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; }
-.dossier-facts dd { margin:4px 0 0; font: .9rem var(--serif); }
-.dossier-zodiac { display:block; margin-top:3px; color:var(--muted); font: .7rem var(--sans); }
+.dossier-facts dd { margin:4px 0 0; font: .9rem var(--site-font); }
+.dossier-zodiac { display:block; margin-top:3px; color:var(--muted); font: .7rem var(--site-font); }
 
 .player-play-icon {
   width: 52px;
@@ -837,7 +844,7 @@
     background:linear-gradient(100deg,rgba(8,24,50,.84),rgba(10,33,60,.68));
     box-shadow:0 8px 18px rgba(0,5,19,.2);
   }
-  .mobile-series-intro strong { font-family:var(--sans); font-weight:700; }
+  .mobile-series-intro strong { font-family:var(--site-font); font-weight:700; }
   .mobile-series-intro small { font-size:.67rem; }
   .mobile-laurel {
     margin:0 auto 8px;
@@ -855,7 +862,7 @@
     content:"SEAFOAM  /  SYSTEM MENU";
     padding:0 2px 3px;
     color:rgba(182,205,230,.58);
-    font:600 .46rem/1.2 var(--sans);
+    font:600 .46rem/1.2 var(--site-font);
     letter-spacing:.14em;
     text-align:left;
   }
@@ -966,7 +973,7 @@
 .series-copy h2 {
   margin: 0;
   color: var(--text);
-  font: clamp(1.05rem, 1.6vw, 1.35rem)/1.2 var(--serif);
+  font: clamp(1.05rem, 1.6vw, 1.35rem)/1.2 var(--site-font);
 }
 .series-copy p:not(.eyebrow) {
   margin: 7px 0 0;
@@ -1072,7 +1079,6 @@ body { background:#061329; }
   --text:#f0f5fa;
   --muted:#b9cbd9;
   --line:rgba(183,211,228,.2);
-  --sans: "Trebuchet MS", Arial, sans-serif;
 }
 body { font-size:14px; line-height:1.55; }
 .layout { align-items:start; }
@@ -1184,7 +1190,7 @@ body { font-size:14px; line-height:1.55; }
   --focus-ring:#c6f2f0;
 }
 .series-copy p:not(.eyebrow) {
-  font-size:var(--type-sm);
+  font-size:var(--type-md);
   line-height:var(--reading-line-height);
 }
 .series-copy h2 { font-size:var(--type-lg); line-height:1.25; }
@@ -1315,7 +1321,7 @@ body { font-size:14px; line-height:1.55; }
     box-shadow:inset 0 1px rgba(220,244,255,.07);
   }
   /* Handheld reading scale: keep type adjustments with the layout they serve. */
-  .series-copy p:not(.eyebrow) { font-size:.82rem; }
+  .series-copy p:not(.eyebrow) { font-size:.95rem; }
   .episode-info p:last-child { font-size:.78rem; }
   .character-card:active { background:rgba(41,91,121,.52); }
 }
@@ -1367,7 +1373,7 @@ body { font-size:14px; line-height:1.55; }
 .watch-button.pearl {
   min-height: 40px;
   max-width: none;
-  font: 600 .82rem/1.2 var(--sans);
+  font: 600 .82rem/1.2 var(--site-font);
   letter-spacing: 0;
   text-transform: none;
   white-space: nowrap;
