@@ -107,31 +107,26 @@
     window.addEventListener("scroll", updateBackgroundParallax, { passive: true });
     updateBackgroundParallax();
 
-    /* Start the background embed only after the page's first load settles. */
+    /* Keep the still image visible until the muted background video plays. */
     function scheduleAmbientVideo() {
-      const ambient = document.querySelector("#ambientVideo");
-      const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!ambient || reducedMotion || (connection && connection.saveData)) return;
+      const video = document.querySelector("#ambientVideo");
+      const connection = navigator.connection;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (!video || reducedMotion.matches || connection?.saveData) return;
 
-      const loadAmbient = function () {
-        if (ambient.querySelector("iframe")) return;
-        const frame = document.createElement("iframe");
-        frame.src = "https://www.youtube-nocookie.com/embed/lwFjb6KHm88?autoplay=1&mute=1&controls=0&loop=1&playlist=lwFjb6KHm88&playsinline=1&rel=0&modestbranding=1";
-        frame.title = "Ambient underwater background";
-        frame.tabIndex = -1;
-        frame.allow = "autoplay; encrypted-media; picture-in-picture";
-        frame.referrerPolicy = "strict-origin-when-cross-origin";
-        frame.addEventListener("load", function () {
-          window.setTimeout(function () { ambient.classList.add("is-ready"); }, 700);
-        }, { once: true });
-        ambient.appendChild(frame);
+      const startVideo = function () {
+        if (reducedMotion.matches) return;
+        video.addEventListener("playing", function () { video.classList.add("is-playing"); });
+        video.addEventListener("pause", function () { video.classList.remove("is-playing"); });
+        video.addEventListener("error", function () { video.classList.remove("is-playing"); });
+        video.src = "./assets/twilight-surf.mp4";
+        video.play().catch(function () { /* The still image remains visible. */ });
       };
 
       if ("requestIdleCallback" in window) {
-        window.requestIdleCallback(loadAmbient, { timeout: 2500 });
+        window.requestIdleCallback(startVideo, { timeout: 2500 });
       } else {
-        window.setTimeout(loadAmbient, 1200);
+        window.setTimeout(startVideo, 1200);
       }
     }
 
@@ -147,7 +142,7 @@
       { number: "02", title: "The Dark Side of the Moon", description: "As Alex settles into life on the new world, she begins to notice that its beauty hides unsettling truths.", videoId: "bEexbCSNDW0" },
       { number: "03", title: "World Away", description: "Alex and Yunoire grow closer while comparing what they know about their worlds—and what neither of them can explain.", videoId: "woa_XZvQyeE" },
       { number: "04", title: "Trouble", description: "Tension rises among the crew as the expedition pushes forward, testing the fragile trust they have built.", videoId: "fMMxjRrJCSQ" },
-      { number: "05", title: "The Moon: Reversed", description: "Alex questions her alliances while answers may be buried in her unconscious.", videoId: "-9wHI0Xynkg" },
+      { number: "05", title: "The Moon: Reversed", description: "Alex questions her alliances while answers may be buried in her unconscious.", videoId: "-9wHI0Xynkg", poster: "./assets/episode-05.webp" },
       { number: "06", title: "Space Invader", description: "An unexpected presence unsettles the ship and forces the crew to reconsider what they thought they understood.", videoId: "NDYAiRJdT38" },
       { number: "07", title: "Pouring Rain", description: "With pressure mounting, Alex finds herself relying on people she is not sure she can trust.", videoId: "ho-a8dA5n1I" },
       { number: "08", title: "Crashing Waves", description: "The expedition enters dangerous waters, and the crew must work together to face what lies ahead.", videoId: "Kn8JkIpY-l4" },
@@ -370,10 +365,10 @@
       } else {
         videoPoster.dataset.fallback = "";
         videoPoster.classList.remove("is-unavailable");
-        videoPoster.src = "https://i.ytimg.com/vi/" + episode.videoId + "/maxresdefault.jpg";
+        videoPoster.src = episode.poster || "https://i.ytimg.com/vi/" + episode.videoId + "/maxresdefault.jpg";
         playVideoButton.setAttribute("aria-label", "Play Seafoam episode " + Number(episode.number) + ": " + episode.title);
       }
-      document.querySelector("#episodeEyebrow").textContent = "Episode " + episode.number + " · " + episode.title;
+      document.querySelector("#episodeEyebrow").textContent = "Episode " + episode.number;
       document.querySelector("#episodeTitle").textContent = episode.title;
       document.querySelector("#episodeDescription").textContent = episode.description;
       playerMessage.hidden = true;
@@ -384,7 +379,7 @@
     }
 
     videoPoster.addEventListener("load", function () {
-      if (videoPoster.naturalWidth <= 120) videoPoster.classList.add("is-unavailable");
+      videoPoster.classList.toggle("is-unavailable", videoPoster.naturalWidth <= 120);
     });
 
     videoPoster.addEventListener("error", function () {

@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Seafoam, an original animated sci-fantasy romance web series by Lauren Leven">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image:alt" content="Seafoam, an original animated sci-fantasy romance web series by Lauren Leven">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230b1d42'/%3E%3Cpath d='M32 10c-7 14-11 23-11 31a11 11 0 0 0 22 0c0-8-4-17-11-31Z' fill='%2377dfe8' stroke='%23a8cfff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/webp" href="./assets/aphros-animation-white.webp">
   <title>Seafoam | Sci-Fantasy Romance Web Series</title>
   <script type="application/ld+json">
   {
@@ -57,20 +57,23 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=ethereal-20261111e">
+  <link rel="stylesheet" href="./styles.css?v=seafoam-glass-20261205">
 
 </head>
 <body>
   <div class="shell">
-    <div class="ambient-video" id="ambientVideo" aria-hidden="true"></div>
+    <div class="ambient-video" aria-hidden="true">
+      <!-- Twilight surf footage by Bil Hinton on Pexels (35182477). -->
+      <video id="ambientVideo" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1"></video>
+    </div>
     <header class="topbar">
       <button class="brand" id="homeButton" type="button" aria-label="Return to the featured episode">
-        <span class="brand-orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 15c3-1 4-5 5-9 2 5 3 8 6 8 2 0 4-2 5-5M5 19c2-1 4-1 6 0s4 1 6 0 3-1 5 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <img class="brand-logo" src="./assets/aphros-animation-white.webp" width="36" height="36" alt="">
         SEAFOAM
       </button>
       <div class="top-actions">
         <span class="status"><i class="status-dot"></i>Sci-fantasy romance</span>
-        <button class="sound-toggle gloss-button" id="soundToggle" type="button" aria-pressed="false" title="Turn interface sounds on or off">Sound: off</button>
+        <button class="sound-toggle pearl" id="soundToggle" type="button" aria-pressed="false" title="Turn interface sounds on or off">Sound: off</button>
       </div>
     </header>
 
@@ -78,7 +81,7 @@
       <aside class="rail left-rail" aria-label="Seafoam information">
         <section class="glass series-card">
           <button type="button" data-panel="about" aria-label="Open About Seafoam">
-            <span class="large-orb" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><path d="M50 11c-10 21-16 35-16 48a16 16 0 0 0 32 0c0-13-6-27-16-48Z" fill="#9af7e8" fill-opacity=".7" stroke="#fff" stroke-width="2"/><path d="M20 72q10-7 20 0t20 0 20 0" stroke="#d5c7ff" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <img class="series-logo" src="./assets/aphros-animation-white.webp" width="58" height="58" alt="" decoding="async">
             <span class="series-name">SEAFOAM</span>
             <span class="series-caption">A story beneath the surface · About</span>
             <span class="series-summary">An original animated sci-fantasy romance web series about a crew caught in a strange experiment far from home.</span>
@@ -99,26 +102,25 @@
       <section class="stage" aria-label="Seafoam video player">
         <div class="player" id="player">
           <button class="player-poster" id="playVideo" type="button" aria-label="Play Seafoam episode 5: The Moon: Reversed">
-            <img id="videoPoster" src="https://i.ytimg.com/vi/-9wHI0Xynkg/maxresdefault.jpg" alt="" fetchpriority="high" decoding="async">
-            <span class="player-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5 19 12 8 18.5v-13Z" fill="currentColor"/></svg></span>
+            <img id="videoPoster" src="./assets/episode-05.webp" alt="" fetchpriority="high" decoding="async">
+            <span class="player-play-icon pearl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5 19 12 8 18.5v-13Z" fill="currentColor"/></svg></span>
           </button>
           <iframe id="videoFrame" title="Seafoam Episode 5 — The Moon: Reversed" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
           <p class="player-message" id="playerMessage" hidden></p>
         </div>
         <section class="episode-info">
           <div class="episode-info-copy">
-            <p class="eyebrow" id="episodeEyebrow">Episode 05 · The Moon: Reversed</p>
+            <p class="eyebrow" id="episodeEyebrow">Episode 05</p>
             <h1 id="episodeTitle">The Moon: Reversed</h1>
             <p id="episodeDescription">Alex questions her alliances while answers may be buried in her unconscious.</p>
           </div>
-          <button class="watch-button gloss-button" id="openEpisodes" type="button" data-panel="episodes" aria-haspopup="dialog">All episodes <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="watch-button pearl" id="openEpisodes" type="button" data-panel="episodes" aria-haspopup="dialog">All episodes <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </section>
 
         <section class="series-copy" aria-labelledby="seriesCopyTitle">
           <p class="eyebrow">Independent animated web series</p>
           <h2 id="seriesCopyTitle">An original sci-fantasy romance</h2>
           <p>Created by independent animator Lauren Leven, Seafoam follows Alex after she is taken from Earth and caught in a strange experiment. Shifting alliances and a growing connection with Yunoire pull the crew into a character-driven story of science fiction, fantasy, and romance.</p>
-          <p>For viewers who enjoy original indie animation, imaginative worlds, and romance-led science fiction.</p>
         </section>
 
       </section>
@@ -132,10 +134,10 @@
       </button>
 
       <nav class="rail nav-rail" aria-label="Explore Seafoam">
-        <button class="nav-button gloss-button" type="button" data-panel="episodes" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg></span><span><strong>Episodes</strong><small>Watch & explore</small></span></button>
-        <button class="nav-button gloss-button" type="button" data-panel="characters" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5M16 7a2.5 2.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><strong>Characters</strong><small>Meet the cast</small></span></button>
-        <button class="nav-button gloss-button" type="button" data-panel="social" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Social</strong><small>Instagram gallery</small></span></button>
-        <button class="nav-button gloss-button" type="button" data-panel="contact" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Contact</strong><small>Follow the project</small></span></button>
+        <button class="nav-button pearl" type="button" data-panel="episodes" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg></span><span><strong>Episodes</strong><small>Watch & explore</small></span></button>
+        <button class="nav-button pearl" type="button" data-panel="characters" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5M16 7a2.5 2.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><strong>Characters</strong><small>Meet the cast</small></span></button>
+        <button class="nav-button pearl" type="button" data-panel="social" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Social</strong><small>Instagram gallery</small></span></button>
+        <button class="nav-button pearl" type="button" data-panel="contact" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Contact</strong><small>Follow the project</small></span></button>
        </nav>
       <button class="mobile-laurel glass" id="mobileOpenPoster" type="button">
         <img src="./best-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -162,6 +164,6 @@
     <footer class="footer">Created by Lauren Leven · SEAFOAM · An independent animated sci-fantasy romance web series · <span id="year"></span></footer>
   </div>
 
-  <script src="./app.js?v=drag-stability-20261110" defer></script>
+  <script src="./app.js?v=seafoam-surf-20261205" defer></script>
 </body>
 </html>
