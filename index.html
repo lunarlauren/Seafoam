@@ -1,12 +1,10 @@
-<!doctype html>
-<!-- Cloudflare Pages: this build is static; publish the repository root without a build command. -->
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preload" href="./assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
   <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
   <link rel="preconnect" href="https://www.youtube-nocookie.com">
   <meta name="theme-color" content="#07142c">
@@ -60,95 +58,709 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="./styles.css?v=liquid-glass-1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Orbitron:wght@500;700;900&family=VT323&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Oswald";src:url("./assets/fonts/oswald-latin.woff2") format("woff2");font-weight:200 700;font-display:swap}
+:root{
+  --navy:#07142c; --deep:#030a1a; --aqua:#3ff7e1; --sea:#00c2d1; --ice:#bff9ff;
+  --pink:#ff6ad5; --lilac:#b48bff; --butter:#fff6a8; --chrome1:#ffffff; --chrome2:#9fb3c8;
+  --glass:rgba(160,240,255,.10); --line:rgba(191,249,255,.35);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#030a1a}
+body{
+  margin:0; color:#eafcff; font-family:"Nunito",system-ui,sans-serif; line-height:1.55;
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(255,106,213,.28), transparent 60%),
+    radial-gradient(900px 600px at -10% 30%, rgba(63,247,225,.22), transparent 60%),
+    radial-gradient(800px 800px at 50% 120%, rgba(180,139,255,.25), transparent 60%),
+    linear-gradient(180deg,var(--navy),var(--deep));
+  background-attachment:fixed; min-height:100vh; overflow-x:hidden;
+}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#vhs{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;mix-blend-mode:screen;image-rendering:pixelated;opacity:.85}
+.chrome.glitch{animation:glitch .09s steps(2) infinite}
+@keyframes glitch{
+  0%{transform:translate(-6px,0) skewX(-4deg);filter:drop-shadow(-4px 0 0 rgba(255,106,213,.9)) drop-shadow(4px 0 0 rgba(63,247,225,.9))}
+  100%{transform:translate(5px,1px) skewX(3deg);filter:drop-shadow(4px 0 0 rgba(255,106,213,.9)) drop-shadow(-4px 0 0 rgba(63,247,225,.9))}}
+/* scanlines + grid floor */
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.grid-floor{position:fixed;left:-50%;right:-50%;bottom:-10vh;height:45vh;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(transparent 0 0),
+    repeating-linear-gradient(90deg,rgba(63,247,225,.35) 0 2px,transparent 2px 80px),
+    repeating-linear-gradient(0deg,rgba(63,247,225,.35) 0 2px,transparent 2px 60px);
+  transform:perspective(420px) rotateX(62deg); transform-origin:bottom;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%); mask-image:linear-gradient(to top,#000 10%,transparent 85%);
+  animation:floor 6s linear infinite; opacity:.55}
+@keyframes floor{to{background-position:0 0,0 0,0 60px}}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 20px 60px}
+a{color:var(--aqua)}
+:focus-visible{outline:3px dashed var(--butter);outline-offset:3px}
 
+/* ticker */
+.ticker{position:relative;z-index:3;overflow:hidden;white-space:nowrap;border-bottom:2px solid var(--line);
+  background:linear-gradient(90deg,#ff6ad5,#b48bff,#3ff7e1,#ff6ad5);background-size:300% 100%;animation:shift 10s linear infinite;
+  font-family:"VT323",monospace;font-size:20px;color:#140629;letter-spacing:.06em}
+.ticker span{display:inline-block;padding:4px 0;animation:tick 28s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes shift{to{background-position:300% 0}}
+
+/* header */
+header{display:flex;flex-direction:column;align-items:center;text-align:center;padding:42px 0 18px;gap:10px}
+.toprow{width:100%;display:flex;justify-content:space-between;align-items:center}
+.logo-mark{height:38px;filter:drop-shadow(0 0 8px rgba(63,247,225,.7))}
+.sound{font-family:"VT323",monospace;font-size:20px;color:var(--ice);cursor:pointer;
+  background:linear-gradient(#1b2f55,#0b1a36);border:2px solid var(--line);border-radius:999px;padding:4px 14px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+.sound[aria-pressed="true"]{color:#06222a;background:linear-gradient(#bff9ff,#3ff7e1)}
+.chrome{
+  font-family:"Oswald","Oswald Bold",Impact,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1;margin:8px 0 0;
+  font-size:clamp(72px,12vw,150px);
+  background:linear-gradient(180deg,#ffffff 0%,#dff8ff 30%,#7fa6c4 48%,#1c2f4a 51%,#9ee8ff 62%,#ffffff 80%,#c9b8ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,255,255,.65);
+  filter:drop-shadow(0 4px 0 #2a0f4d) drop-shadow(0 0 22px rgba(63,247,225,.55)) drop-shadow(0 0 40px rgba(255,106,213,.35));
+  position:relative}
+.chrome .twinkle{position:absolute;width:26px;height:26px;pointer-events:none}
+.tagline{font-family:"Michroma",sans-serif;text-transform:uppercase;letter-spacing:.35em;font-size:clamp(11px,1.8vw,15px);color:var(--ice);
+  text-shadow:0 0 10px rgba(63,247,225,.8)}
+
+/* top nav (compact) */
+.topnav{display:flex;gap:18px}
+.topnav a{font-family:"VT323",monospace;font-size:21px;color:var(--ice);text-decoration:none;letter-spacing:.04em}
+.topnav a:hover{color:var(--pink);text-shadow:0 0 8px var(--pink)}
+.hook{margin:6px 0 0;font-family:"VT323",monospace;font-size:22px;color:var(--butter);letter-spacing:.04em;max-width:none}
+.hook b{color:#fff}
+/* nav — glossy aqua pills */
+nav ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:0;margin:22px 0 6px}
+.pill{position:relative;display:inline-block;text-decoration:none;color:#03303a;font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+  padding:12px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.8);
+  background:linear-gradient(180deg,#e9ffff 0%,#8ff6ff 45%,#16c8d8 52%,#5ff2ff 100%);
+  box-shadow:0 6px 18px rgba(0,194,209,.45),inset 0 -6px 12px rgba(0,90,120,.35),inset 0 2px 0 #fff;
+  transition:transform .15s,filter .15s;overflow:hidden}
+.pill::before{content:"";position:absolute;left:10%;right:10%;top:3px;height:42%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.1))}
+.pill span{position:relative}
+.pill:hover{transform:translateY(-2px) scale(1.04);filter:saturate(1.3) brightness(1.05)}
+.pill.pink{color:#3b0331;background:linear-gradient(180deg,#fff0fb 0%,#ffb3ea 45%,#ff3fc4 52%,#ff8fe0 100%);box-shadow:0 6px 18px rgba(255,63,196,.45),inset 0 -6px 12px rgba(120,0,80,.3),inset 0 2px 0 #fff}
+.pill.lilac{color:#1e0b45;background:linear-gradient(180deg,#f5efff 0%,#d4c0ff 45%,#8a5cff 52%,#c1a6ff 100%);box-shadow:0 6px 18px rgba(138,92,255,.45),inset 0 -6px 12px rgba(50,0,120,.3),inset 0 2px 0 #fff}
+
+/* retro windows */
+.win{position:relative;margin:38px 0;border-radius:var(--r);
+  background:linear-gradient(180deg,rgba(26,48,92,.82),rgba(8,20,46,.88));
+  border:2px solid rgba(191,249,255,.55);
+  box-shadow:0 0 0 1px rgba(0,0,0,.4),0 20px 50px rgba(0,0,0,.5),0 0 40px rgba(63,247,225,.18),inset 0 1px 0 rgba(255,255,255,.3);
+  backdrop-filter:blur(6px);overflow:hidden}
+.titlebar{display:flex;align-items:center;gap:10px;padding:8px 12px;
+  background:linear-gradient(180deg,#c9f7ff 0%,#6fd9ee 48%,#2aa9c9 52%,#7fe6f7 100%);
+  border-bottom:2px solid rgba(255,255,255,.6);color:#022c3a;font-family:"VT323",monospace;font-size:20px;letter-spacing:.04em}
+.titlebar.pink{background:linear-gradient(180deg,#ffe2f6 0%,#ff9fe3 48%,#e84fbd 52%,#ffb3ea 100%);color:#3b0331}
+.titlebar.lilac{background:linear-gradient(180deg,#efe6ff 0%,#c2a8ff 48%,#7c4dff 52%,#c9b3ff 100%);color:#1e0b45}
+.dots{display:flex;gap:6px}
+.dots i{width:13px;height:13px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.35);box-shadow:inset 0 2px 2px rgba(255,255,255,.8)}
+.dots i:nth-child(1){background:radial-gradient(circle at 35% 30%,#fff,#ff5f8a 45%,#b0103e)}
+.dots i:nth-child(2){background:radial-gradient(circle at 35% 30%,#fff,#ffd55f 45%,#b07a10)}
+.dots i:nth-child(3){background:radial-gradient(circle at 35% 30%,#fff,#5fffa2 45%,#10a04a)}
+.titlebar .name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titlebar .ctl{font-family:"VT323",monospace;opacity:.75}
+.win-body{padding:26px}
+.eyebrow{font-family:"VT323",monospace;font-size:22px;color:var(--butter);letter-spacing:.08em;margin:0 0 4px;text-transform:uppercase}
+.eyebrow::before{content:"✦ "}
+h1,h2{font-family:"Orbitron",sans-serif;font-weight:700;letter-spacing:.03em;margin:.1em 0 .4em;line-height:1.1;
+  background:linear-gradient(180deg,#fff,#bff9ff 55%,#9a8cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(30px,5vw,52px)} h2{font-size:clamp(26px,4vw,40px)}
+p{margin:0 0 1em;max-width:60ch}
+
+/* hero */
+.hero{margin-top:22px}
+.hero .meta{font-family:"VT323",monospace;font-size:19px;color:var(--ice);opacity:.85;margin:12px 0 0}
+.pill.big{font-size:17px;padding:15px 30px}
+.tv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3}
+.glass.playing .play,.glass.playing .rec{display:none}
+
+/* tape shelf */
+.shelf-head{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.shelf-arrows{display:flex;gap:8px}
+.arrow{width:40px;height:40px;border-radius:50%;border:1px solid #fff;cursor:pointer;color:#03303a;font-size:14px;
+  background:radial-gradient(circle at 35% 28%,#fff 0 14%,#aaf9ff 35%,#14c4d6 80%);box-shadow:0 4px 12px rgba(0,194,209,.4)}
+.shelf{list-style:none;margin:16px -6px 0;padding:6px 6px 18px;display:grid;grid-auto-flow:column;grid-auto-columns:min(230px,64vw);gap:18px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--sea) transparent}
+.tape{scroll-snap-align:start}
+.tape a,.tape .tape-body{display:block;text-decoration:none;color:inherit}
+.tape-body{position:relative;border-radius:10px;padding:10px 10px 12px;
+  background:linear-gradient(180deg,#1b1f2b,#0b0d14);border:1px solid #3a4256;
+  box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .2s,box-shadow .2s}
+.tape a:hover .tape-body,.tape a:focus-visible .tape-body{transform:translateY(-6px) rotate(-1deg);box-shadow:0 16px 30px rgba(0,0,0,.55),0 0 24px rgba(63,247,225,.35)}
+.tape .thumb{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#ff6ad5,#b48bff 45%,#3ff7e1)}
+.tape .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tape .thumb .big-n{position:absolute;inset:0;display:grid;place-items:center;font-family:"Oswald",Impact,sans-serif;font-weight:700;font-size:54px;color:rgba(255,255,255,.9);text-shadow:0 3px 0 rgba(40,10,80,.5)}
+.tape .label{margin-top:10px;border-radius:4px;padding:6px 8px;background:#f4f1e6;color:#1a1a2e;
+  background-image:repeating-linear-gradient(0deg,transparent 0 13px,rgba(255,106,213,.35) 13px 14px)}
+.tape .label .ep{font-family:"VT323",monospace;font-size:18px;color:#b0127a;letter-spacing:.06em}
+.tape .label .ttl{display:block;font-weight:800;font-size:15px;line-height:1.2;min-height:1.2em}
+.tape .label .rt{font-family:"VT323",monospace;font-size:16px;color:#555}
+.tape .reels{display:flex;justify-content:center;gap:40px;margin-top:8px}
+.tape .reels i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#0b0d14 0 22%,#c9ced8 24% 40%,#0b0d14 42% 60%,#5b6273 62%)}
+.tape a:hover .reels i{animation:spin 1.2s linear infinite}
+.tape .flag{position:absolute;top:-8px;right:-6px;z-index:2;font-family:"VT323",monospace;font-size:18px;padding:0 8px;border-radius:4px;transform:rotate(4deg);box-shadow:2px 2px 0 rgba(0,0,0,.4)}
+.flag.start{background:var(--aqua);color:#03303a}
+.flag.new{background:var(--pink);color:#3b0331}
+.tape .tape-play{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#03303a;
+  background:radial-gradient(circle at 35% 28%,#fff 0 14%,#aaf9ff 35%,#14c4d6 80%);box-shadow:0 0 12px rgba(63,247,225,.8);opacity:.9}
+.tape.on .tape-body{box-shadow:0 0 0 2px var(--aqua),0 0 26px rgba(63,247,225,.55)}
+.hero .meta a{color:var(--aqua)}
+.tape.soon .tape-body{opacity:.75;filter:saturate(.6)}
+.tape.soon .thumb{background:repeating-linear-gradient(45deg,#1b2440 0 12px,#121a30 12px 24px)}
+.tape.soon .big-n{font-size:22px;letter-spacing:.2em;font-family:"VT323",monospace}
+
+/* screening room */
+.screen{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center}
+.tv{position:relative;border-radius:14px;padding:12px;
+  background:linear-gradient(145deg,#e8f6ff,#8aa3bd 40%,#d9e6f2 60%,#6c829a);
+  box-shadow:inset 0 2px 0 #fff,inset 0 -3px 6px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.45)}
+.tv .glass{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#000;display:block}
+.tv img{width:100%;height:100%;object-fit:cover;display:block}
+.tv .glass::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 35%),repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;
+  display:grid;place-items:center;z-index:2;text-decoration:none;
+  background:radial-gradient(circle at 35% 28%,#fff 0 12%,#aaf9ff 30%,#14c4d6 70%,#04606e);
+  box-shadow:0 0 0 4px rgba(255,255,255,.55),0 0 30px rgba(63,247,225,.9);transition:transform .2s}
+.play svg{width:34px;height:34px;margin-left:6px;fill:#03303a}
+.play:hover{transform:translate(-50%,-50%) scale(1.1)}
+.tv .rec{position:absolute;top:22px;left:24px;z-index:2;font-family:"VT323",monospace;font-size:20px;color:#fff;text-shadow:0 0 6px #000}
+.tv .rec::before{content:"●";color:#ff3b6b;margin-right:6px;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lcd{margin-top:10px;display:flex;gap:10px;align-items:center;font-family:"VT323",monospace;font-size:18px;color:#0c2a1f;
+  background:linear-gradient(#b9f7c9,#7fe0a0);border-radius:6px;padding:4px 10px;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+.lcd .bar{flex:1;height:8px;border-radius:4px;background:rgba(0,0,0,.2);overflow:hidden}
+.lcd .bar i{display:block;height:100%;width:38%;background:#0c2a1f;animation:prog 9s linear infinite}
+@keyframes prog{from{width:0}to{width:100%}}
+.ep-num{display:inline-block;font-family:"VT323",monospace;font-size:22px;color:#140629;background:var(--butter);padding:0 10px;border-radius:6px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--pink)}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+
+/* series */
+.series{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.orb{width:min(240px,50vw);aspect-ratio:1;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 32% 28%,#fff 0 6%,#c9fbff 14%,#3ff7e1 38%,#1873c9 68%,#160a4a 100%);
+  box-shadow:0 0 60px rgba(63,247,225,.55),inset -20px -30px 60px rgba(20,0,70,.6);animation:bob 6s ease-in-out infinite}
+.orb::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px dashed rgba(255,246,168,.55);animation:spin 30s linear infinite}
+.orb img{position:absolute;inset:22%;width:56%;height:56%;object-fit:contain;filter:drop-shadow(0 0 10px #fff)}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* cast — holo trading cards */
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px}
+.card{position:relative;border-radius:16px;padding:10px;transform-style:preserve-3d;transition:transform .15s ease-out;
+  background:linear-gradient(135deg,#ffd6f5,#bff9ff,#d9c8ff,#fff6a8,#bff9ff);background-size:300% 300%;animation:holo 8s ease infinite;
+  box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 2px rgba(255,255,255,.7) inset}
+@keyframes holo{50%{background-position:100% 100%}}
+.card .inner{position:relative;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#0e2550,#050d22);aspect-ratio:3/4}
+.card img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.card .shine{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:0;transition:opacity .2s;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,106,213,.55) 35%,rgba(63,247,225,.55) 50%,rgba(255,246,168,.55) 65%,transparent 80%);background-size:250% 250%}
+.card:hover .shine{opacity:1}
+.card .nameplate{margin-top:8px;text-align:center;font-family:"Orbitron",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1a0b3d;font-size:15px}
+.card .no{position:absolute;top:16px;right:16px;z-index:2;font-family:"VT323",monospace;font-size:18px;background:rgba(5,13,34,.75);color:var(--butter);padding:0 6px;border-radius:4px}
+.card .bio{margin:8px 4px 2px;font-size:13px;line-height:1.4;color:#1a0b3d;max-width:none}
+.fallback{position:absolute;inset:0;display:grid;place-items:center;font-family:"Orbitron",sans-serif;font-size:42px;color:rgba(191,249,255,.6)}
+
+/* award */
+.award{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.poster{position:relative;width:min(300px,70vw);border-radius:8px;padding:10px;background:linear-gradient(145deg,#fff6a8,#ffb3ea,#bff9ff);box-shadow:0 16px 40px rgba(0,0,0,.5);transform:rotate(-3deg);transition:transform .3s}
+.poster:hover{transform:rotate(0) scale(1.03)}
+.poster img{width:100%;display:block;border-radius:4px;min-height:200px;background:#0e2550}
+.laurel{display:block;width:min(260px,70%);height:auto;margin:4px 0 18px;filter:drop-shadow(0 0 12px rgba(63,247,225,.5))}
+.sticker{position:absolute;right:-22px;top:-22px;width:96px;height:96px;display:grid;place-items:center;text-align:center;
+  font-family:"Orbitron",sans-serif;font-weight:900;font-size:12px;line-height:1.1;color:#3b0331;letter-spacing:.06em;
+  background:radial-gradient(circle at 35% 30%,#fff,#fff6a8 40%,#ffb84a);
+  clip-path:polygon(50% 0,61% 12%,76% 6%,80% 22%,96% 26%,90% 41%,100% 54%,88% 64%,92% 80%,76% 82%,68% 97%,54% 89%,40% 100%,32% 86%,16% 90%,14% 74%,0 66%,9% 52%,2% 36%,17% 30%,20% 13%,36% 15%);
+  animation:spin 18s linear infinite}
+
+/* social */
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.tile{display:block;text-decoration:none;color:inherit;padding:20px;border-radius:14px;border:2px dashed var(--line);background:var(--glass);transition:background .2s,transform .2s}
+.tile:hover{background:rgba(63,247,225,.16);transform:translateY(-3px)}
+.tile b{display:block;font-family:"Orbitron",sans-serif;font-size:18px;letter-spacing:.06em;color:#fff}
+.tile small{font-family:"VT323",monospace;font-size:19px;color:var(--butter)}
+.tile .ico{font-size:30px;line-height:1;display:block;margin-bottom:6px}
+
+/* badges + footer */
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:40px 0 14px}
+.badge{width:88px;height:31px;display:grid;place-items:center;font-family:"VT323",monospace;font-size:14px;line-height:1;text-align:center;
+  border:1px solid #fff;box-shadow:1px 1px 0 #000;color:#fff;text-transform:uppercase;white-space:nowrap;font-size:13px}
+.b1{background:linear-gradient(90deg,#ff6ad5,#b48bff)} .b2{background:linear-gradient(90deg,#00c2d1,#1a4cff)}
+.b3{background:#000;color:var(--aqua)} .b4{background:linear-gradient(#fff6a8,#ffb84a);color:#3b0331}
+footer{text-align:center;font-size:14px;color:rgba(234,252,255,.75)}
+footer nav ul{margin:10px 0}
+footer nav a{font-family:"VT323",monospace;font-size:20px;color:var(--aqua);text-decoration:none;margin:0 6px}
+footer nav a:hover{color:var(--pink)}
+.divider{height:22px;margin:30px auto;max-width:520px;background:
+  radial-gradient(circle,var(--aqua) 3px,transparent 4px) 0 50%/22px 22px repeat-x;opacity:.7}
+
+/* water ripple cursor */
+.ripple{position:fixed;z-index:50;pointer-events:none;left:0;top:0;width:var(--d,40px);height:var(--d,40px);
+  margin:calc(var(--d,40px)/-2) 0 0 calc(var(--d,40px)/-2);border-radius:50%;
+  border:2px solid rgba(191,249,255,.9);
+  box-shadow:0 0 8px rgba(63,247,225,.7),inset 0 0 6px rgba(63,247,225,.5);
+  transform:scale(.1);opacity:.9;animation:ripple var(--t,.9s) cubic-bezier(.2,.6,.3,1) forwards}
+.ripple.soft{border-width:2px;border-color:rgba(220,253,255,.85)}
+@keyframes ripple{to{transform:scale(1);opacity:0;border-width:.5px}}
+.droplet{position:fixed;z-index:51;pointer-events:none;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff,#3ff7e1 60%,#0a8aa0);box-shadow:0 0 6px #3ff7e1;
+  animation:drop .6s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes drop{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+
+@media (max-width:820px){
+  header{padding:18px 0 6px;gap:4px}
+  .topnav{display:none}
+  .chrome{font-size:clamp(56px,17vw,120px)}
+  .tagline{letter-spacing:.25em}
+  .hook{font-size:19px}
+  .hero{margin-top:14px}
+  .hero .win-body{padding:14px}
+  .hero-copy .eyebrow{display:none}
+  .hero-copy h1{font-size:26px;margin-top:4px}
+  .hero-copy #heroBlurb{font-size:15px}
+  .hero-copy{display:flex;flex-direction:column}
+  .hero-copy h1{order:1} .hero-copy .btnrow{order:2;margin:0 0 14px} .hero-copy #heroBlurb{order:3} .hero-copy .meta{order:4;margin-top:0}
+  .btnrow .pill{flex:1 1 100%;text-align:center;white-space:nowrap}
+  .latest-long{display:none}
+  .shelf-arrows{display:none}
+  .screen,.series,.award{grid-template-columns:1fr}
+  .orb{margin:10px auto 0}
+  .poster{margin:10px auto}
+  .win-body{padding:20px}
+  .cast{grid-template-columns:repeat(2,1fr);gap:14px}
+  .card .nameplate{font-size:12px}
+  .card .bio{font-size:12px}
+  .laurel{display:block;width:min(260px,70%);height:auto;margin:4px 0 18px;filter:drop-shadow(0 0 12px rgba(63,247,225,.5))}
+.sticker{right:-10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
-  <svg class="glass-filters" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="glass-rim" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feImage href="./assets/glass-rim.png" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="normals"/>
-        <feDisplacementMap in="SourceGraphic" in2="normals" scale="12" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-  </svg>
-  <div class="cursor-trail" aria-hidden="true"></div>
-  <div class="shell">
-    <div class="ambient-video" id="ambientVideo" aria-hidden="true"></div>
-    <header class="topbar">
-      <button class="brand" id="homeButton" type="button" aria-label="Return to the featured episode">
-        <img class="brand-logo" src="./assets/aphros-animation-white.webp" width="36" height="36" alt="">
-        <span class="wordmark">SEAFOAM</span>
-      </button>
-      <div class="mast-orbit" aria-hidden="true"><i></i><b></b></div>
-      <div class="top-actions">
-        <span class="status"><i class="status-dot"></i>Animated sci-fantasy romance</span>
-        <button class="sound-toggle pearl" id="soundToggle" type="button" aria-pressed="false" title="Turn interface sounds on or off">Sound: off</button>
-      </div>
-    </header>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="vhs" aria-hidden="true"></canvas>
+<div class="grid-floor" aria-hidden="true"></div>
 
-    <main class="layout">
-      <section class="stage" aria-label="Seafoam video player">
-        <div class="screen-bar"><span class="screen-light" aria-hidden="true"></span> Screening room <span class="bar-grip" aria-hidden="true"></span></div>
-        <div class="player" id="player">
-          <button class="player-poster" id="playVideo" type="button" aria-label="Play Seafoam episode 5: The Moon: Reversed">
-            <img id="videoPoster" src="./assets/episode-05.webp" alt="" fetchpriority="high" decoding="async">
-            <span class="player-play-icon pearl" aria-hidden="true"><span class="poster-lens"></span><svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5 19 12 8 18.5v-13Z" fill="currentColor"/></svg><span>Play episode</span></span>
-          </button>
-          <iframe id="videoFrame" title="Seafoam Episode 5 — The Moon: Reversed" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
-          <p class="player-message" id="playerMessage" hidden></p>
-        </div>
-        <section class="episode-info">
-          <div class="episode-info-copy">
-            <p class="eyebrow" id="episodeEyebrow">Episode 05</p>
-            <h1 id="episodeTitle">The Moon: Reversed</h1>
-            <p id="episodeDescription">Alex questions her alliances while answers may be buried in her unconscious.</p>
+<div class="ticker" aria-hidden="true"><span>
+  ★ SEASON ONE: 9 EPISODES STREAMING NOW ★ START WITH EPISODE 01 — BEGIN AGAIN ★ ORLANDO FILM FESTIVAL OFFICIAL SELECTION ★ FINALE COMING SOON ★ CREATED BY LAUR3N ★&nbsp;
+  ★ SEASON ONE: 9 EPISODES STREAMING NOW ★ START WITH EPISODE 01 — BEGIN AGAIN ★ ORLANDO FILM FESTIVAL OFFICIAL SELECTION ★ FINALE COMING SOON ★ CREATED BY LAUR3N ★&nbsp;
+</span></div>
+
+<div class="wrap">
+  <header>
+    <div class="toprow">
+      <img class="logo-mark" src="./assets/aphros-animation-white.webp" alt="Aphros Animation">
+      <nav aria-label="Main" class="topnav">
+        <a href="#episodes">Episodes</a><a href="#cast">Cast</a><a href="#social">Social</a><a href="#contact">Contact</a>
+      </nav>
+      <button class="sound" id="sound" aria-pressed="false">♪ Sound: off</button>
+    </div>
+    <div class="chrome" id="wordmark">SEAFOAM</div>
+    <div class="tagline">Animated sci-fantasy romance</div>
+    <p class="hook" id="hook">An independent animated web series by Laur3n</p>
+  </header>
+
+  <main>
+    <!-- HERO: START WATCHING -->
+    <section class="win hero" id="watch" aria-labelledby="hero-title">
+      <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span><span class="name">SeafoamPlayer.exe</span><span class="ctl">_ □ ×</span></div>
+      <div class="win-body screen">
+        <div class="tv" id="player">
+          <div class="glass" id="playerGlass">
+            <span class="rec" id="playerTag">TRAILER</span>
+            <img id="heroImg" src="./assets/episode-05.webp" alt="Still from Seafoam" width="1280" height="720" fetchpriority="high">
+            <a class="play" id="heroPlay" href="#episodes" data-track="hero_play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></a>
           </div>
-          <button class="watch-button pearl" id="openEpisodes" type="button" data-panel="episodes" aria-haspopup="dialog">All episodes <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="none"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </section>
-
-      </section>
-      <aside class="collection" aria-label="Explore the series">
-        <section class="series-copy" aria-labelledby="seriesCopyTitle">
-          <div class="section-rule"><p class="eyebrow">The series</p></div>
-          <h2 id="seriesCopyTitle">Far from Earth</h2>
-          <p>Taken from Earth, Alex finds a berth on a ship divided by conflicting alliances. She grows close to Yunoire, a stowaway, and starts to think of the crew as her own. When a favor for one friend means betraying another, Alex has to decide what she owes the people who gave her a home.</p>
-          <button type="button" class="about-link" data-panel="about">About Seafoam <span aria-hidden="true">↗</span></button>
-        </section>
-        <nav class="rail nav-rail" aria-label="Explore Seafoam">
-          <button class="nav-button pearl" type="button" data-panel="episodes" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg></span><span><strong>Episodes</strong><small>Watch & explore</small></span></button>
-          <button class="nav-button pearl" type="button" data-panel="characters" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5M16 7a2.5 2.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><strong>Characters</strong><small>Meet the cast</small></span><span class="cast-icons" aria-label="Five characters">
-              <span class="cast-icon"><img src="./alex.webp" alt="" loading="lazy" decoding="async"></span><span class="cast-icon"><img src="./yunoire.webp" alt="" loading="lazy" decoding="async"></span><span class="cast-icon"><img src="./jack.webp" alt="" loading="lazy" decoding="async"></span><span class="cast-icon"><img src="./charlotte.webp" alt="" loading="lazy" decoding="async"></span><span class="cast-icon"><img src="./apollo.webp" alt="" loading="lazy" decoding="async"></span>
-            </span></button>
-          <button class="nav-button pearl" type="button" data-panel="social" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Social</strong><small>Instagram gallery</small></span></button>
-          <button class="nav-button pearl" type="button" data-panel="contact" aria-pressed="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.6"/></svg></span><span><strong>Contact</strong><small>Follow the project</small></span></button>
-        </nav>
-        <button class="mobile-laurel glass pearl" id="openPoster" type="button">
-          <img src="./best-poster.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-          <span><strong>Festival poster</strong><small>View the award poster</small></span>
-          <svg class="mobile-laurel-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </aside>
-    </main>
-
-    <nav class="mobile-nav" aria-label="Seafoam navigation">
-      <button class="gloss-button pearl" type="button" data-panel="episodes" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>Episodes</button>
-      <button class="gloss-button pearl" type="button" data-panel="characters" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19c.4-3.2 2.3-5 5.5-5s5.1 1.8 5.5 5M16 7a2.5 2.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Cast</button>
-      <button class="gloss-button pearl" type="button" data-panel="social" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" stroke="currentColor" stroke-width="1.6"/></svg>Social</button>
-      <button class="gloss-button pearl" type="button" data-panel="contact" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m5 7 7 6 7-6" stroke="currentColor" stroke-width="1.6"/></svg>Contact</button>
-    </nav>
-
-    <section class="modal" id="infoModal" role="dialog" aria-modal="false" aria-labelledby="modalHeading" hidden>
-      <header class="modal-header" id="modalHandle">
-        <span class="modal-heading"><span class="drag-mark" aria-hidden="true">⋮⋮</span><span id="modalHeading">Seafoam information</span></span>
-        <button class="modal-close gloss-button pearl" id="closeModal" type="button" aria-label="Close information window">×</button>
-      </header>
-      <div class="modal-body" id="modalBody"></div>
+          <div class="lcd"><span id="lcdLabel">READY</span><span class="bar"><i></i></span><span>▶</span></div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">New here? Start at the beginning</p>
+          <h1 id="hero-title">Far from Earth</h1>
+          <p id="heroBlurb">Taken from Earth, Alex finds a berth on a ship divided by conflicting alliances. She grows close to Yunoire, a stowaway, and starts to think of the crew as her own. When a favor for one friend means betraying another, Alex has to decide what she owes the people who gave her a home.</p>
+          <div class="btnrow">
+            <a class="pill big" id="startBtn" href="#episodes" data-track="start_ep1"><span>▶ Start Episode 1</span></a>
+            <a class="pill lilac" id="latestBtn" href="#episodes" data-track="latest_episode"><span>Latest episode</span></a>
+          </div>
+          <p class="meta" id="heroMeta"></p>
+          <p class="meta"><a id="ytLink" href="https://www.youtube.com/@AphrosAnimation" target="_blank" rel="noopener" data-track="youtube_channel">Watch on YouTube ↗</a></p>
+        </div>
+      </div>
     </section>
 
-    <footer class="footer">Created by Laur3n · SEAFOAM · An independent animated sci-fantasy romance web series · <span id="year"></span></footer>
+    <!-- EPISODE SHELF -->
+    <section class="win" id="episodes" aria-labelledby="shelf-title">
+      <div class="titlebar lilac"><span class="dots"><i></i><i></i><i></i></span><span class="name">tape_shelf — season one</span><span class="ctl">_ □ ×</span></div>
+      <div class="win-body">
+        <div class="shelf-head">
+          <div><p class="eyebrow">Watch &amp; explore</p><h2 id="shelf-title">Episodes</h2></div>
+          <div class="shelf-arrows"><button type="button" class="arrow" data-dir="-1" aria-label="Scroll episodes left">◀</button><button type="button" class="arrow" data-dir="1" aria-label="Scroll episodes right">▶</button></div>
+        </div>
+        <ol class="shelf" id="shelf"></ol>
+      </div>
+    </section>
+
+    <!-- CAST -->
+    <section class="win" id="cast" aria-labelledby="cast-title">
+      <div class="titlebar lilac"><span class="dots"><i></i><i></i><i></i></span><span class="name">cast_collection.jpg — 5 cards</span><span class="ctl">_ □ ×</span></div>
+      <div class="win-body">
+        <p class="eyebrow">Meet the cast</p>
+        <h2 id="cast-title">Characters</h2>
+        <div class="cast">
+          <article class="card"><div class="inner"><span class="no">#01</span><img src="./alex.webp" alt="Alex" loading="lazy"><span class="shine"></span></div><div class="nameplate">Alex</div><p class="bio">Taken far from Earth, Alex wants answers about how she got here. Aboard a ship full of strangers, she has to decide who she can trust.</p></article>
+          <article class="card"><div class="inner"><span class="no">#02</span><img src="./yunoire.webp" alt="Yunoire" loading="lazy"><span class="shine"></span></div><div class="nameplate">Yunoire</div><p class="bio">Yunoire is a stowaway aboard the ship and one of Alex’s first friends far from Earth. Their bond deepens as the crew’s loyalties pull in different directions.</p></article>
+          <article class="card"><div class="inner"><span class="no">#03</span><img src="./jack.webp" alt="Jack" loading="lazy"><span class="shine"></span></div><div class="nameplate">Jack</div><p class="bio">Jack is a steady ally to Alex aboard the ship. When things get rough, she knows she can count on him.</p></article>
+          <article class="card"><div class="inner"><span class="no">#04</span><img src="./charlotte.webp" alt="Charlotte" loading="lazy"><span class="shine"></span></div><div class="nameplate">Charlotte</div><p class="bio">A decisive member of the crew whose choices carry real consequences for the people around her.</p></article>
+          <article class="card"><div class="inner"><span class="no">#05</span><img src="./apollo.webp" alt="Apollo" loading="lazy"><span class="shine"></span></div><div class="nameplate">Apollo</div><p class="bio">A charismatic presence with influence over the crew—and intentions that are not always easy to see.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section class="win" aria-labelledby="award-title">
+      <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span><span class="name">trophy_case.exe</span><span class="ctl">_ □ ×</span></div>
+      <div class="win-body award">
+        <a class="poster" href="./best-poster.webp" target="_blank" rel="noopener" aria-label="View the Best Poster award artwork full size">
+          <img src="./best-poster.webp" alt="Seafoam Best Poster award artwork" loading="lazy">
+          <span class="sticker">BEST<br>POSTER</span>
+        </a>
+        <div>
+          <p class="eyebrow">Festival</p>
+          <h2 id="award-title">Trophy case</h2>
+          <img class="laurel" src="./2019%20OFF%20Official%20Selection_W.png" alt="Official Selection, Orlando Film Festival 2019" loading="lazy" width="740" height="536">
+          <a class="pill" href="./best-poster.webp" target="_blank" rel="noopener"><span>View the award poster</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL + CONTACT -->
+    <section class="win" id="social" aria-labelledby="social-title">
+      <div class="titlebar pink"><span class="dots"><i></i><i></i><i></i></span><span class="name">guestbook.html</span><span class="ctl">_ □ ×</span></div>
+      <div class="win-body">
+        <p class="eyebrow">Follow the project</p>
+        <h2 id="social-title">Social &amp; contact</h2>
+        <div class="social">
+          <a class="tile" href="https://www.youtube.com/@AphrosAnimation" target="_blank" rel="noopener" data-track="social_youtube"><span class="ico">📺</span><b>YouTube</b><small>@AphrosAnimation · new episodes</small></a>
+          <a class="tile" href="https://www.instagram.com/aphrosanimation/" target="_blank" rel="noopener" data-track="social_instagram"><span class="ico">📸</span><b>Instagram gallery</b><small>@aphrosanimation · art &amp; process</small></a>
+          <a class="tile" id="contact" href="https://ig.me/m/aphrosanimation" target="_blank" rel="noopener" data-track="contact_dm"><span class="ico">💌</span><b>Contact</b><small>send Laur3n a DM</small></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="divider" aria-hidden="true"></div>
+
+  <div class="badges" aria-hidden="true">
+    <span class="badge b1">made by<br>laur3n</span>
+    <span class="badge b2">aphros<br>animation</span>
+    <span class="badge b3">sci-fi<br>romance</span>
+    <span class="badge b4">best viewed<br>at 3am</span>
   </div>
 
-  <script src="./app.js?v=liquid-glass-1" defer></script>
+  <footer>
+    <nav aria-label="Footer"><ul style="display:flex;justify-content:center;flex-wrap:wrap;list-style:none;padding:0">
+      <li><a href="#episodes">Episodes</a></li><li><a href="#cast">Cast</a></li><li><a href="#social">Social</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <p style="margin:0 auto">Created by Laur3n · SEAFOAM · An independent animated sci-fantasy romance web series.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  /* =====================================================================
+     SEAFOAM SETTINGS — edit here; the player, buttons and tape shelf update.
+     videoId = the part after "v=" in a YouTube link.
+     ===================================================================== */
+  var SEAFOAM = {
+    channel: "https://www.youtube.com/@AphrosAnimation",
+    trailerVideoId: "",              // add a trailer later and the hero will offer it first
+    episodes: [
+      { n: 1, title: "Begin Again", videoId: "LBONHKKhdYk", start: 1, runtime: "",
+        blurb: "After waking far from Earth, Alex tries to make sense of her new surroundings. Meeting Yunoire gives her a first connection to this unfamiliar world." },
+      { n: 2, title: "The Dark Side of the Moon", videoId: "bEexbCSNDW0", runtime: "",
+        blurb: "As Alex settles into life on the new world, she begins to notice that its beauty hides unsettling truths." },
+      { n: 3, title: "World Away", videoId: "woa_XZvQyeE", runtime: "",
+        blurb: "Alex and Yunoire grow closer while comparing what they know about their worlds—and what neither of them can explain." },
+      { n: 4, title: "Trouble", videoId: "fMMxjRrJCSQ", thumb: "./assets/episode-04.webp", runtime: "",
+        blurb: "Tension rises among the crew as the expedition pushes forward, testing the fragile trust they have built." },
+      { n: 5, title: "The Moon: Reversed", videoId: "-9wHI0Xynkg", thumb: "./assets/episode-05.webp", runtime: "",
+        blurb: "Alex questions her alliances while answers may be buried in her unconscious." },
+      { n: 6, title: "Space Invader", videoId: "NDYAiRJdT38", runtime: "",
+        blurb: "An unexpected presence unsettles the ship and forces the crew to reconsider what they thought they understood." },
+      { n: 7, title: "Pouring Rain", videoId: "ho-a8dA5n1I", runtime: "",
+        blurb: "With pressure mounting, Alex finds herself relying on people she is not sure she can trust." },
+      { n: 8, title: "Crashing Waves", videoId: "Kn8JkIpY-l4", runtime: "",
+        blurb: "The expedition enters dangerous waters, and the crew must work together to face what lies ahead." },
+      { n: 9, title: "Game Over", videoId: "0jO58onY4Sk", runtime: "",
+        blurb: "The crew reaches a turning point. Their decisions now carry consequences for everyone aboard." }
+    ],
+    comingSoon: [ { label: "The Finale", note: "Coming soon" } ],   // [] to hide
+    hookExtra: "Finale coming soon"                                 // "" to hide
+  };
+  /* ===================================================================== */
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer:fine)').matches;
+  function pad(n){ return (n<10?'0':'')+n; }
+  function esc(t){ var d=document.createElement('div'); d.textContent=t||''; return d.innerHTML; }
+  function ytWatch(e){ return 'https://www.youtube.com/watch?v='+e.videoId+(e.start?'&t='+e.start+'s':''); }
+  function ytThumb(id,q){ return 'https://i.ytimg.com/vi/'+id+'/'+(q||'hqdefault')+'.jpg'; }
+
+  /* click tracking: works with Cloudflare Zaraz if enabled; harmless otherwise */
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-track]'); if(!el) return;
+    try{ if(window.zaraz) zaraz.track(el.getAttribute('data-track'),{href:el.href||''}); }catch(err){}
+  });
+
+  var eps=SEAFOAM.episodes, first=eps[0], latest=eps[eps.length-1];
+
+  /* hook line */
+  document.getElementById('hook').innerHTML='<b>'+eps.length+' episodes</b> streaming now'+(SEAFOAM.hookExtra?' · '+esc(SEAFOAM.hookExtra):'')+' · by Laur3n';
+
+  /* ---------- the player ---------- */
+  var glass=document.getElementById('playerGlass'), hp=document.getElementById('heroPlay'), img=document.getElementById('heroImg');
+  var tag=document.getElementById('playerTag'), lcd=document.getElementById('lcdLabel'), ytLink=document.getElementById('ytLink');
+  var eyebrow=document.querySelector('.hero-copy .eyebrow'), h1=document.getElementById('hero-title'), blurb=document.getElementById('heroBlurb');
+  var queued=null;
+
+  function cue(e, opts){                       /* put an episode in the TV without playing */
+    queued=e;
+    var old=glass.querySelector('iframe'); if(old) old.remove();
+    glass.classList.remove('playing'); document.body.classList.remove('video-on');
+    img.style.display=''; var fb=glass.querySelector('.fallback'); if(fb) fb.remove();
+    img.src = e.thumb || ytThumb(e.videoId,'maxresdefault');
+    img.onerror=function(){ img.onerror=null; img.src=ytThumb(e.videoId,'hqdefault'); };
+    img.alt='Seafoam Episode '+e.n+': '+e.title;
+    tag.textContent='EP '+pad(e.n); lcd.textContent='EP '+pad(e.n)+' · '+e.title.toUpperCase();
+    hp.href=ytWatch(e); hp.setAttribute('aria-label','Play Episode '+e.n+': '+e.title);
+    ytLink.href=ytWatch(e); ytLink.textContent='Watch Episode '+e.n+' on YouTube ↗';
+    if(!(opts&&opts.intro)){
+      eyebrow.textContent='Episode '+pad(e.n)+(e===latest?' · newest':'');
+      h1.textContent=e.title; blurb.textContent=e.blurb||'';
+    }
+    document.querySelectorAll('.tape[data-n]').forEach(function(t){ t.classList.toggle('on', +t.dataset.n===e.n); });
+  }
+  function play(e){
+    cue(e);
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+e.videoId+'?autoplay=1&rel=0&playsinline=1&modestbranding=1'+(e.start?'&start='+e.start:'');
+    f.title='Seafoam Episode '+e.n+': '+e.title;
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+    f.referrerPolicy='strict-origin-when-cross-origin'; f.allowFullscreen=true;
+    glass.appendChild(f); glass.classList.add('playing'); document.body.classList.add('video-on');
+    var top=document.getElementById('watch').getBoundingClientRect().top;
+    if(top<0||top>innerHeight*.4) document.getElementById('watch').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  }
+  hp.addEventListener('click',function(ev){ ev.preventDefault(); if(queued) play(queued); });
+
+  /* hero buttons */
+  var startBtn=document.getElementById('startBtn'), lb=document.getElementById('latestBtn');
+  startBtn.href=ytWatch(first);
+  startBtn.addEventListener('click',function(ev){ ev.preventDefault(); play(first); });
+  lb.href=ytWatch(latest);
+  lb.querySelector('span').innerHTML='Latest: Ep '+pad(latest.n)+'<span class="latest-long"> · '+esc(latest.title)+'</span>';
+  lb.addEventListener('click',function(ev){ ev.preventDefault(); play(latest); });
+  var runtimes=eps.filter(function(e){return e.runtime;}).map(function(e){return e.runtime;});
+  document.getElementById('heroMeta').textContent = runtimes.length ? 'Episodes run '+runtimes[0]+' – '+runtimes[runtimes.length-1]+' · best watched in order' : 'Season one · best watched in order';
+  cue(first,{intro:true});
+
+  /* ---------- tape shelf ---------- */
+  var shelf=document.getElementById('shelf');
+  eps.forEach(function(e,i){
+    var li=document.createElement('li'); li.className='tape'; li.dataset.n=e.n;
+    var flag = i===0 ? '<span class="flag start">START HERE</span>' : (e===latest ? '<span class="flag new">NEWEST</span>' : '');
+    li.innerHTML='<a href="'+ytWatch(e)+'" data-track="episode_'+e.n+'" aria-label="Play Episode '+e.n+': '+esc(e.title)+'"><div class="tape-body">'+flag+
+      '<div class="thumb"><img src="'+esc(e.thumb||ytThumb(e.videoId))+'" alt="" loading="lazy"><span class="tape-play" aria-hidden="true">▶</span></div>'+
+      '<div class="label"><span class="ep">EPISODE '+pad(e.n)+'</span><span class="ttl">'+esc(e.title)+'</span>'+(e.runtime?'<span class="rt">'+esc(e.runtime)+'</span>':'')+'</div>'+
+      '<div class="reels"><i></i><i></i></div></div></a>';
+    li.querySelector('a').addEventListener('click',function(ev){ ev.preventDefault(); play(e); });
+    var ti=li.querySelector('img'); ti.addEventListener('error',function(){ ti.outerHTML='<span class="big-n">'+pad(e.n)+'</span>'; });
+    shelf.appendChild(li);
+  });
+  (SEAFOAM.comingSoon||[]).forEach(function(c){
+    var li=document.createElement('li'); li.className='tape soon';
+    li.innerHTML='<div class="tape-body"><div class="thumb"><span class="big-n">'+esc((c.note||'Coming soon').toUpperCase())+'</span></div>'+
+      '<div class="label"><span class="ep">COMING SOON</span><span class="ttl">'+esc(c.label||'')+'</span></div><div class="reels"><i></i><i></i></div></div>';
+    shelf.appendChild(li);
+  });
+  document.querySelectorAll('.arrow').forEach(function(b){
+    b.addEventListener('click',function(){ shelf.scrollBy({left:(+b.dataset.dir)*shelf.clientWidth*.8,behavior:reduce?'auto':'smooth'}); });
+  });
+
+  /* image fallback: show initial if an image is missing */
+  document.querySelectorAll('.logo-mark, .poster img, .laurel').forEach(function(img){
+    function hide(){ img.style.visibility='hidden'; }
+    if (img.complete && !img.naturalWidth) hide(); else img.addEventListener('error', hide);
+  });
+  document.querySelectorAll('.card img').forEach(function(img){
+    if (img.complete && !img.naturalWidth) setTimeout(function(){ img.dispatchEvent(new Event('error')); });
+    img.addEventListener('error', function(){
+      img.style.display='none';
+      var f=document.createElement('div'); f.className='fallback';
+      f.textContent=(img.alt||'?').charAt(0); img.parentNode.appendChild(f);
+    });
+  });
+
+  /* stars background */
+  var c=document.getElementById('bg'), x=c.getContext('2d'), W, H, dpr=Math.min(2,window.devicePixelRatio||1), stars=[];
+  var v=document.getElementById('vhs'), vx=v.getContext('2d'), VW, VH;
+  function size(){
+    W=c.width=innerWidth*dpr; H=c.height=innerHeight*dpr; c.style.width=innerWidth+'px'; c.style.height=innerHeight+'px';
+    VW=v.width=Math.ceil(innerWidth/2); VH=v.height=Math.ceil(innerHeight/2);   /* half-res = softer, cheaper, more VHS */
+  }
+  size(); addEventListener('resize', size);
+  for (var i=0;i<45;i++) stars.push({x:Math.random(),y:Math.random(),r:Math.random(),s:Math.random()});
+  function drawStars(t){
+    x.clearRect(0,0,W,H);
+    stars.forEach(function(p){
+      var a=.35+.65*Math.abs(Math.sin(t/900+p.s*10)), r=(1+p.r*2)*dpr;
+      x.fillStyle='rgba(255,255,255,'+a+')';
+      x.fillRect(p.x*W-r/2,p.y*H*0.8-r/2,r,r);
+      if (p.r>.8){ x.fillRect(p.x*W-r*3,p.y*H*0.8-.5*dpr,r*6,dpr); x.fillRect(p.x*W-.5*dpr,p.y*H*0.8-r*3,dpr,r*6); }
+    });
+  }
+
+  /* VHS tracking tears */
+  var tears=[], nextTear=800, roll=Math.random();
+  var wordmark=document.getElementById('wordmark');
+  function noiseBand(y,h,alpha,shift){
+    for (var yy=y; yy<y+h; yy+=1){
+      var edge=1-Math.abs((yy-y)/h*2-1);                     /* strongest in the middle of the band */
+      var off=(Math.random()-.5)*shift*edge;
+      for (var k=0;k<3;k++){
+        var len=10+Math.random()*VW*.35, sx=Math.random()*VW+off;
+        var g=Math.random();
+        vx.fillStyle= g<.12 ? 'rgba(255,106,213,'+(alpha*edge)+')' : g<.24 ? 'rgba(63,247,225,'+(alpha*edge)+')' : 'rgba(255,255,255,'+(alpha*edge*(.4+Math.random()*.6))+')';
+        vx.fillRect(sx,yy,len,1);
+      }
+    }
+  }
+  var playerEl=document.getElementById('player');
+  function overPlayer(y,h){            /* keep tears off the video player */
+    var r=playerEl.getBoundingClientRect(), top=r.top/2-6, bot=r.bottom/2+6;
+    return y+h>top && y<bot;
+  }
+  function drawVHS(t,dt){
+    vx.clearRect(0,0,VW,VH);
+    if (document.body.classList.contains('video-on')) return;   /* calm while the trailer plays */
+    /* slow rolling tracking bar */
+    roll=(roll+dt/9000)%1.2;
+    var ry=(roll-.1)*VH, rh=Math.max(10,VH*.045);
+    if (!overPlayer(ry,rh)) {
+    var grad=vx.createLinearGradient(0,ry,0,ry+rh);
+    grad.addColorStop(0,'rgba(255,255,255,0)'); grad.addColorStop(.5,'rgba(200,230,255,.07)'); grad.addColorStop(1,'rgba(255,255,255,0)');
+    vx.fillStyle=grad; vx.fillRect(0,ry,VW,rh);
+    noiseBand(ry,rh,.26,10);
+    }
+    /* random tears */
+    nextTear-=dt;
+    if (nextTear<=0){
+      var n=1+(Math.random()*3|0);
+      for (var i=0;i<n;i++) tears.push({y:Math.random()*VH, h:3+Math.random()*18, life:120+Math.random()*260, age:0, shift:20+Math.random()*60});
+      nextTear=1400+Math.random()*3200;
+      if (Math.random()<.45 && wordmark){ wordmark.classList.add('glitch'); setTimeout(function(){ wordmark.classList.remove('glitch'); },180+Math.random()*200); }
+    }
+    tears=tears.filter(function(tr){
+      tr.age+=dt; if (tr.age>tr.life) return false;
+      var y=tr.y+(Math.random()-.5)*3;
+      if (overPlayer(y,tr.h)) return true;
+      vx.fillStyle='rgba(10,20,40,.45)'; vx.fillRect(0,y,VW,tr.h);          /* dropout */
+      noiseBand(y,tr.h,.8,tr.shift);
+      vx.fillStyle='rgba(255,255,255,.55)'; vx.fillRect(Math.random()*VW*.2,y+tr.h*.5,VW*(.3+Math.random()*.5),1); /* hot streak */
+      return true;
+    });
+  }
+
+  var lastT=performance.now();
+  function frame(t){
+    var dt=Math.min(64,t-lastT); lastT=t;
+    drawStars(t);
+    drawVHS(t,dt);
+    requestAnimationFrame(frame);
+  }
+  if (reduce){ drawStars(0); } else { requestAnimationFrame(frame); }
+
+  /* twinkles on the chrome wordmark */
+  var wm=document.getElementById('wordmark');
+  [[8,18],[46,4],[92,30]].forEach(function(p,i){
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('class','twinkle');
+    s.style.left=p[0]+'%'; s.style.top=p[1]+'%';
+    s.innerHTML='<path d="M12 0 L14 10 L24 12 L14 14 L12 24 L10 14 L0 12 L10 10Z" fill="#fff"/>';
+    if(!reduce) s.animate([{transform:'scale(0) rotate(0)',opacity:0},{transform:'scale(1) rotate(45deg)',opacity:1},{transform:'scale(0) rotate(90deg)',opacity:0}],{duration:1800,delay:i*600,iterations:Infinity});
+    wm.appendChild(s);
+  });
+
+  /* holo card tilt */
+  if (!reduce) document.querySelectorAll('.card').forEach(function(card){
+    var shine=card.querySelector('.shine');
+    card.addEventListener('pointermove',function(e){
+      var b=card.getBoundingClientRect(), px=(e.clientX-b.left)/b.width, py=(e.clientY-b.top)/b.height;
+      card.style.transform='perspective(700px) rotateY('+((px-.5)*18)+'deg) rotateX('+((.5-py)*18)+'deg) scale(1.03)';
+      shine.style.backgroundPosition=(px*100)+'% '+(py*100)+'%';
+    });
+    card.addEventListener('pointerleave',function(){ card.style.transform=''; });
+  });
+
+  /* water ripples follow the cursor; click/tap makes a splash */
+  if (!reduce){
+    var ring=function(x,y,d,t,cls,delay){
+      var r=document.createElement('span'); r.className='ripple'+(cls?' '+cls:'');
+      r.style.left=x+'px'; r.style.top=y+'px'; r.style.setProperty('--d',d+'px'); r.style.setProperty('--t',t+'s');
+      if (delay) r.style.animationDelay=delay+'s';
+      document.body.appendChild(r); setTimeout(function(){ r.remove(); },(t+(delay||0))*1000+50);
+    };
+    var lx=-999, ly=-999;
+    if (matchMedia('(pointer:fine)').matches){
+      addEventListener('pointermove',function(e){
+        var dx=e.clientX-lx, dy=e.clientY-ly;
+        if (dx*dx+dy*dy<40*40) return;
+        lx=e.clientX; ly=e.clientY;
+        ring(lx,ly,64,1.0,'soft'); ring(lx,ly,34,.8,'',.08);
+      });
+    }
+    if (fine) addEventListener('pointerdown',function(e){
+      if (e.target.closest('#player')) return;
+      var x=e.clientX, y=e.clientY;
+      ring(x,y,90,1.1,'',0); ring(x,y,140,1.3,'soft',.12); ring(x,y,200,1.5,'soft',.26);
+      for (var i=0;i<7;i++){
+        var a=Math.random()*6.283, d=20+Math.random()*30, s=document.createElement('span');
+        s.className='droplet'; s.style.left=x+'px'; s.style.top=y+'px';
+        s.style.setProperty('--dx',Math.cos(a)*d+'px'); s.style.setProperty('--dy',(Math.sin(a)*d-10)+'px');
+        document.body.appendChild(s); (function(n){ setTimeout(function(){ n.remove(); },650); })(s);
+      }
+      blip(300);
+    });
+  }
+
+  /* sound toggle: soft bubble blips on hover/click */
+  var btn=document.getElementById('sound'), on=false, ac=null;
+  try{ on = localStorage.getItem('seafoam-sound')==='on'; }catch(e){}
+  function label(){ btn.setAttribute('aria-pressed',on); btn.textContent='♪ Sound: '+(on?'on':'off'); }
+  label();
+  function blip(f){
+    if(!on) return;
+    try{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      var o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime;
+      o.type='sine'; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f*2.2,t+.12);
+      g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.12,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+.18);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t+.2);
+    }catch(e){}
+  }
+  btn.addEventListener('click',function(){ on=!on; label(); try{localStorage.setItem('seafoam-sound',on?'on':'off');}catch(e){} blip(520); });
+  document.querySelectorAll('.pill,.tile,.card,.play').forEach(function(el){
+    el.addEventListener('pointerenter',function(){ blip(380+Math.random()*260); });
+  });
+})();
+</script>
 </body>
 </html>
