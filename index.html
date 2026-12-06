@@ -15,11 +15,11 @@
   <meta property="og:site_name" content="Seafoam">
   <meta property="og:url" content="https://watchseafoam.com/">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:title" content="Seafoam — Sci-Fantasy Romance Web Series">
+  <meta name="twitter:title" content="Seafoam | Sci-Fantasy Romance Web Series">
   <meta name="twitter:description" content="Far from Earth, Alex grows close to Yunoire, a stowaway on a ship divided by conflicting alliances. A favor for one friend can mean betraying another.">
   <meta name="twitter:image" content="https://watchseafoam.com/best%20poster%20square%20%281%29.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Seafoam — Sci-Fantasy Romance Web Series">
+  <meta property="og:title" content="Seafoam | Sci-Fantasy Romance Web Series">
   <meta property="og:description" content="Far from Earth, Alex grows close to Yunoire, a stowaway on a ship divided by conflicting alliances. A favor for one friend can mean betraying another.">
   <meta property="og:image" content="https://watchseafoam.com/best%20poster%20square%20%281%29.png">
   <meta property="og:image:alt" content="Seafoam, an original animated sci-fantasy romance web series by Laur3n">
@@ -135,7 +135,7 @@ header{display:flex;flex-direction:column;align-items:center;text-align:center;p
 .topnav a:hover{color:var(--pink);text-shadow:0 0 8px var(--pink)}
 .hook{margin:6px 0 0;font-family:"VT323",monospace;font-size:22px;color:var(--butter);letter-spacing:.04em;max-width:none}
 .hook b{color:#fff}
-/* nav — glossy aqua pills */
+/* nav: glossy aqua pills */
 nav ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:0;margin:22px 0 6px}
 .pill{position:relative;display:inline-block;text-decoration:none;color:#03303a;font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;
   padding:12px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.8);
@@ -252,7 +252,7 @@ p{margin:0 0 1em;max-width:60ch}
 @keyframes bob{50%{transform:translateY(-12px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* cast — holographic tarot deck */
+/* cast: holographic tarot deck */
 .deck-hint{font-family:"VT323",monospace;font-size:20px;color:var(--ice);opacity:.85;margin:-4px 0 18px}
 .deck{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;perspective:1100px}
 .tarot{position:relative}
@@ -323,18 +323,19 @@ footer nav a:hover{color:var(--pink)}
 .divider{height:22px;margin:30px auto;max-width:520px;background:
   radial-gradient(circle,var(--aqua) 3px,transparent 4px) 0 50%/22px 22px repeat-x;opacity:.7}
 
-/* water ripple cursor */
-.ripple{position:fixed;z-index:50;pointer-events:none;left:0;top:0;width:var(--d,40px);height:var(--d,40px);
-  margin:calc(var(--d,40px)/-2) 0 0 calc(var(--d,40px)/-2);border-radius:50%;
-  border:2px solid rgba(191,249,255,.9);
-  box-shadow:0 0 8px rgba(63,247,225,.7),inset 0 0 6px rgba(63,247,225,.5);
-  transform:scale(.1);opacity:.9;animation:ripple var(--t,.9s) cubic-bezier(.2,.6,.3,1) forwards}
-.ripple.soft{border-width:2px;border-color:rgba(220,253,255,.85)}
-@keyframes ripple{to{transform:scale(1);opacity:0;border-width:.5px}}
-.droplet{position:fixed;z-index:51;pointer-events:none;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#fff,#3ff7e1 60%,#0a8aa0);box-shadow:0 0 6px #3ff7e1;
-  animation:drop .6s cubic-bezier(.2,.7,.4,1) forwards}
-@keyframes drop{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+/* cursor: smooth glow follower + slow click ripples */
+.cursor-glow{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,rgba(255,255,255,.55),rgba(191,249,255,.22) 35%,rgba(63,247,225,.08) 60%,transparent 72%);
+  box-shadow:0 0 24px rgba(63,247,225,.28);mix-blend-mode:screen;opacity:0;
+  transition:opacity .4s ease,width .45s cubic-bezier(.16,1,.3,1),height .45s cubic-bezier(.16,1,.3,1),margin .45s cubic-bezier(.16,1,.3,1)}
+.cursor-glow.on{opacity:1}
+.cursor-glow.big{width:78px;height:78px;margin:-39px 0 0 -39px;opacity:.75}
+.ripple{position:fixed;z-index:59;pointer-events:none;left:0;top:0;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);
+  border-radius:50%;border:var(--w,2px) solid var(--c,rgba(220,253,255,.9));
+  box-shadow:0 0 14px var(--g,rgba(63,247,225,.45)),inset 0 0 10px var(--g,rgba(63,247,225,.3));
+  transform:scale(.04);opacity:0;animation:ripple var(--t) cubic-bezier(.16,1,.3,1) var(--delay,0s) forwards}
+@keyframes ripple{0%{transform:scale(.04);opacity:0}12%{opacity:var(--o,.9)}100%{transform:scale(1);opacity:0;border-width:.5px}}
+.ripple.fill{border:0;background:radial-gradient(circle,rgba(255,255,255,.35),rgba(63,247,225,.12) 45%,transparent 70%);box-shadow:none}
 
 @media (max-width:1000px) and (min-width:821px){ .deck{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:820px){
@@ -374,8 +375,8 @@ footer nav a:hover{color:var(--pink)}
 <div class="grid-floor" aria-hidden="true"></div>
 
 <div class="ticker" aria-hidden="true"><span>
-  ★ SEASON ONE: 9 EPISODES STREAMING NOW ★ START WITH EPISODE 01 — BEGIN AGAIN ★ ORLANDO FILM FESTIVAL OFFICIAL SELECTION ★ FINALE COMING SOON ★ CREATED BY LAUR3N ★&nbsp;
-  ★ SEASON ONE: 9 EPISODES STREAMING NOW ★ START WITH EPISODE 01 — BEGIN AGAIN ★ ORLANDO FILM FESTIVAL OFFICIAL SELECTION ★ FINALE COMING SOON ★ CREATED BY LAUR3N ★&nbsp;
+  ★ SEASON ONE: ALL 9 EPISODES STREAMING NOW ★ NEW HERE? START WITH EPISODE 01, BEGIN AGAIN ★ OFFICIAL SELECTION, ORLANDO FILM FESTIVAL 2019 ★ THE FINALE IS ON ITS WAY ★ CREATED BY LAUR3N ★&nbsp;
+  ★ SEASON ONE: ALL 9 EPISODES STREAMING NOW ★ NEW HERE? START WITH EPISODE 01, BEGIN AGAIN ★ OFFICIAL SELECTION, ORLANDO FILM FESTIVAL 2019 ★ THE FINALE IS ON ITS WAY ★ CREATED BY LAUR3N ★&nbsp;
 </span></div>
 
 <div class="wrap">
@@ -408,7 +409,7 @@ footer nav a:hover{color:var(--pink)}
         <div class="hero-copy">
           <p class="eyebrow">New here? Start at the beginning</p>
           <h1 id="hero-title">Far from Earth</h1>
-          <p id="heroBlurb">Taken from Earth, Alex finds a berth on a ship divided by conflicting alliances. She grows close to Yunoire, a stowaway, and starts to think of the crew as her own. When a favor for one friend means betraying another, Alex has to decide what she owes the people who gave her a home.</p>
+          <p id="heroBlurb">Alex wakes up far from Earth on a ship split by rival alliances. She grows close to Yunoire, a stowaway, and starts to see the crew as family. Then a favor for one friend means betraying another, and Alex has to decide what she owes the people who took her in.</p>
           <div class="btnrow">
             <a class="pill big" id="startBtn" href="#episodes" data-track="start_ep1"><span>▶ Start Episode 1</span></a>
             <a class="pill lilac" id="latestBtn" href="#episodes" data-track="latest_episode"><span>Latest episode</span></a>
@@ -421,10 +422,10 @@ footer nav a:hover{color:var(--pink)}
 
     <!-- EPISODE SHELF -->
     <section class="win" id="episodes" aria-labelledby="shelf-title">
-      <div class="titlebar lilac"><span class="dots"><i></i><i></i><i></i></span><span class="name">tape_shelf — season one</span><span class="ctl">_ □ ×</span></div>
+      <div class="titlebar lilac"><span class="dots"><i></i><i></i><i></i></span><span class="name">tape_shelf · season one</span><span class="ctl">_ □ ×</span></div>
       <div class="win-body">
         <div class="shelf-head">
-          <div><p class="eyebrow">Watch &amp; explore</p><h2 id="shelf-title">Episodes</h2></div>
+          <div><p class="eyebrow">Season one</p><h2 id="shelf-title">Episodes</h2></div>
           <div class="shelf-arrows"><button type="button" class="arrow" data-dir="-1" aria-label="Scroll episodes left">◀</button><button type="button" class="arrow" data-dir="1" aria-label="Scroll episodes right">▶</button></div>
         </div>
         <ol class="shelf" id="shelf"></ol>
@@ -433,40 +434,40 @@ footer nav a:hover{color:var(--pink)}
 
     <!-- CAST: tarot cards -->
     <section class="win" id="cast" aria-labelledby="cast-title">
-      <div class="titlebar lilac"><span class="dots"><i></i><i></i><i></i></span><span class="name">tarot_deck.exe — 5 cards</span><span class="ctl">_ □ ×</span></div>
+      <div class="titlebar lilac"><span class="dots"><i></i><i></i><i></i></span><span class="name">tarot_deck.exe · 5 cards</span><span class="ctl">_ □ ×</span></div>
       <div class="win-body">
         <p class="eyebrow">Meet the cast</p>
         <h2 id="cast-title">Draw a card</h2>
-        <p class="deck-hint">Tap a card to flip it and read their file.</p>
+        <p class="deck-hint">Tap a card to turn it over.</p>
         <ul class="deck">
           <li class="tarot" style="--card:url('./assets/tarot/alex.webp')">
             <button type="button" class="tarot-inner" aria-pressed="false" aria-label="Alex: flip card to read their file">
               <span class="tarot-face front"><img src="./assets/tarot/alex.webp" alt="Alex tarot card" loading="lazy" width="720" height="1002"><span class="foil"></span><span class="glare"></span></span>
-              <span class="tarot-face back"><span class="back-no">01 / 05</span><span class="back-name">Alex</span><span class="back-bio">Taken far from Earth, Alex wants answers about how she got here. Aboard a ship full of strangers, she has to decide who she can trust.</span><span class="back-mark">SEAFOAM</span></span>
+              <span class="tarot-face back"><span class="back-no">01 / 05</span><span class="back-name">Alex</span><span class="back-bio">Alex wakes up far from Earth with no idea how she got there. Surrounded by strangers, she has to work out who she can trust.</span><span class="back-mark">SEAFOAM</span></span>
             </button>
           </li>
           <li class="tarot" style="--card:url('./assets/tarot/yunoire.webp')">
             <button type="button" class="tarot-inner" aria-pressed="false" aria-label="Yunoire: flip card to read their file">
               <span class="tarot-face front"><img src="./assets/tarot/yunoire.webp" alt="Yunoire tarot card" loading="lazy" width="720" height="1002"><span class="foil"></span><span class="glare"></span></span>
-              <span class="tarot-face back"><span class="back-no">02 / 05</span><span class="back-name">Yunoire</span><span class="back-bio">Yunoire is a stowaway aboard the ship and one of Alex’s first friends far from Earth. Their bond deepens as the crew’s loyalties pull in different directions.</span><span class="back-mark">SEAFOAM</span></span>
+              <span class="tarot-face back"><span class="back-no">02 / 05</span><span class="back-name">Yunoire</span><span class="back-bio">A stowaway and Alex’s first real friend aboard. As the crew’s loyalties split, their bond only grows stronger.</span><span class="back-mark">SEAFOAM</span></span>
             </button>
           </li>
           <li class="tarot" style="--card:url('./assets/tarot/jack.webp')">
             <button type="button" class="tarot-inner" aria-pressed="false" aria-label="Jack: flip card to read their file">
               <span class="tarot-face front"><img src="./assets/tarot/jack.webp" alt="Jack tarot card" loading="lazy" width="720" height="1002"><span class="foil"></span><span class="glare"></span></span>
-              <span class="tarot-face back"><span class="back-no">03 / 05</span><span class="back-name">Jack</span><span class="back-bio">Jack is a steady ally to Alex aboard the ship. When things get rough, she knows she can count on him.</span><span class="back-mark">SEAFOAM</span></span>
+              <span class="tarot-face back"><span class="back-no">03 / 05</span><span class="back-name">Jack</span><span class="back-bio">Alex’s steadiest ally on the ship. When things go wrong, Jack is the one she counts on.</span><span class="back-mark">SEAFOAM</span></span>
             </button>
           </li>
           <li class="tarot" style="--card:url('./assets/tarot/charlotte.webp')">
             <button type="button" class="tarot-inner" aria-pressed="false" aria-label="Charlotte: flip card to read their file">
               <span class="tarot-face front"><img src="./assets/tarot/charlotte.webp" alt="Charlotte tarot card" loading="lazy" width="720" height="1002"><span class="foil"></span><span class="glare"></span></span>
-              <span class="tarot-face back"><span class="back-no">04 / 05</span><span class="back-name">Charlotte</span><span class="back-bio">A decisive member of the crew whose choices carry real consequences for the people around her.</span><span class="back-mark">SEAFOAM</span></span>
+              <span class="tarot-face back"><span class="back-no">04 / 05</span><span class="back-name">Charlotte</span><span class="back-bio">Decisive and hard to sway. When Charlotte makes a call, everyone around her lives with it.</span><span class="back-mark">SEAFOAM</span></span>
             </button>
           </li>
           <li class="tarot" style="--card:url('./assets/tarot/apollo.webp')">
             <button type="button" class="tarot-inner" aria-pressed="false" aria-label="Apollo: flip card to read their file">
               <span class="tarot-face front"><img src="./assets/tarot/apollo.webp" alt="Apollo tarot card" loading="lazy" width="720" height="1002"><span class="foil"></span><span class="glare"></span></span>
-              <span class="tarot-face back"><span class="back-no">05 / 05</span><span class="back-name">Apollo</span><span class="back-bio">A charismatic presence with influence over the crew—and intentions that are not always easy to see.</span><span class="back-mark">SEAFOAM</span></span>
+              <span class="tarot-face back"><span class="back-no">05 / 05</span><span class="back-name">Apollo</span><span class="back-bio">Charming, influential and hard to ignore. Apollo’s real intentions are much harder to read.</span><span class="back-mark">SEAFOAM</span></span>
             </button>
           </li>
         </ul>
@@ -478,11 +479,11 @@ footer nav a:hover{color:var(--pink)}
       <div class="titlebar pink"><span class="dots"><i></i><i></i><i></i></span><span class="name">guestbook.html</span><span class="ctl">_ □ ×</span></div>
       <div class="win-body">
         <p class="eyebrow">Follow the project</p>
-        <h2 id="social-title">Social &amp; contact</h2>
+        <h2 id="social-title">Stay in the loop</h2>
         <div class="social">
-          <a class="tile" href="https://www.youtube.com/@AphrosAnimation" target="_blank" rel="noopener" data-track="social_youtube"><span class="ico">📺</span><b>YouTube</b><small>@AphrosAnimation · new episodes</small></a>
-          <a class="tile" href="https://www.instagram.com/aphrosanimation/" target="_blank" rel="noopener" data-track="social_instagram"><span class="ico">📸</span><b>Instagram gallery</b><small>@aphrosanimation · art &amp; process</small></a>
-          <a class="tile" id="contact" href="https://ig.me/m/aphrosanimation" target="_blank" rel="noopener" data-track="contact_dm"><span class="ico">💌</span><b>Contact</b><small>send Laur3n a DM</small></a>
+          <a class="tile" href="https://www.youtube.com/@AphrosAnimation" target="_blank" rel="noopener" data-track="social_youtube"><span class="ico">📺</span><b>YouTube</b><small>@AphrosAnimation · every episode</small></a>
+          <a class="tile" href="https://www.instagram.com/aphrosanimation/" target="_blank" rel="noopener" data-track="social_instagram"><span class="ico">📸</span><b>Instagram</b><small>@aphrosanimation · art and behind the scenes</small></a>
+          <a class="tile" id="contact" href="https://ig.me/m/aphrosanimation" target="_blank" rel="noopener" data-track="contact_dm"><span class="ico">💌</span><b>Contact</b><small>message Laur3n on Instagram</small></a>
         </div>
       </div>
     </section>
@@ -508,7 +509,7 @@ footer nav a:hover{color:var(--pink)}
 <script>
 (function(){
   /* =====================================================================
-     SEAFOAM SETTINGS — edit here; the player, buttons and tape shelf update.
+     SEAFOAM SETTINGS: edit here; the player, buttons and tape shelf update.
      videoId = the part after "v=" in a YouTube link.
      ===================================================================== */
   var SEAFOAM = {
@@ -516,23 +517,23 @@ footer nav a:hover{color:var(--pink)}
     trailerVideoId: "",              // add a trailer later and the hero will offer it first
     episodes: [
       { n: 1, title: "Begin Again", videoId: "LBONHKKhdYk", start: 1, runtime: "",
-        blurb: "After waking far from Earth, Alex tries to make sense of her new surroundings. Meeting Yunoire gives her a first connection to this unfamiliar world." },
+        blurb: "Waking up far from Earth, Alex tries to make sense of where she is. Meeting Yunoire gives her a first real connection to this strange new world." },
       { n: 2, title: "The Dark Side of the Moon", videoId: "bEexbCSNDW0", runtime: "",
-        blurb: "As Alex settles into life on the new world, she begins to notice that its beauty hides unsettling truths." },
+        blurb: "As Alex settles in, she starts to notice that the beauty around her hides unsettling truths." },
       { n: 3, title: "World Away", videoId: "woa_XZvQyeE", runtime: "",
-        blurb: "Alex and Yunoire grow closer while comparing what they know about their worlds—and what neither of them can explain." },
+        blurb: "Alex and Yunoire grow closer as they compare what they know about their worlds, and what neither of them can explain." },
       { n: 4, title: "Trouble", videoId: "fMMxjRrJCSQ", thumb: "./assets/episode-04.webp", runtime: "",
-        blurb: "Tension rises among the crew as the expedition pushes forward, testing the fragile trust they have built." },
+        blurb: "Tension rises as the expedition pushes on, testing the fragile trust the crew has built." },
       { n: 5, title: "The Moon: Reversed", videoId: "-9wHI0Xynkg", thumb: "./assets/episode-05.webp", runtime: "",
-        blurb: "Alex questions her alliances while answers may be buried in her unconscious." },
+        blurb: "Alex questions where her loyalties lie, while the answers may be buried in her own unconscious." },
       { n: 6, title: "Space Invader", videoId: "NDYAiRJdT38", runtime: "",
-        blurb: "An unexpected presence unsettles the ship and forces the crew to reconsider what they thought they understood." },
+        blurb: "An unexpected presence shakes the ship and forces the crew to rethink everything they thought they knew." },
       { n: 7, title: "Pouring Rain", videoId: "ho-a8dA5n1I", runtime: "",
-        blurb: "With pressure mounting, Alex finds herself relying on people she is not sure she can trust." },
+        blurb: "With the pressure mounting, Alex has to lean on people she isn’t sure she can trust." },
       { n: 8, title: "Crashing Waves", videoId: "Kn8JkIpY-l4", runtime: "",
-        blurb: "The expedition enters dangerous waters, and the crew must work together to face what lies ahead." },
+        blurb: "The expedition sails into dangerous waters, and the crew has to pull together to face what’s ahead." },
       { n: 9, title: "Game Over", videoId: "0jO58onY4Sk", runtime: "",
-        blurb: "The crew reaches a turning point. Their decisions now carry consequences for everyone aboard." }
+        blurb: "The crew reaches a turning point. From here, every choice has consequences for everyone aboard." }
     ],
     comingSoon: [ { label: "The Finale", note: "Coming soon" } ],   // [] to hide
     hookExtra: "Finale coming soon"                                 // "" to hide
@@ -601,7 +602,7 @@ footer nav a:hover{color:var(--pink)}
   lb.querySelector('span').innerHTML='Latest: Ep '+pad(latest.n)+'<span class="latest-long"> · '+esc(latest.title)+'</span>';
   lb.addEventListener('click',function(ev){ ev.preventDefault(); play(latest); });
   var runtimes=eps.filter(function(e){return e.runtime;}).map(function(e){return e.runtime;});
-  document.getElementById('heroMeta').textContent = runtimes.length ? 'Episodes run '+runtimes[0]+' – '+runtimes[runtimes.length-1]+' · best watched in order' : 'Season one · best watched in order';
+  document.getElementById('heroMeta').textContent = runtimes.length ? 'Episodes run '+runtimes[0]+' to '+runtimes[runtimes.length-1]+' · Watch in order for the full story' : 'Season one · Watch in order for the full story';
   cue(first,{intro:true});
 
   /* ---------- tape shelf ---------- */
@@ -756,33 +757,48 @@ footer nav a:hover{color:var(--pink)}
     });
   });
 
-  /* water ripples follow the cursor; click/tap makes a splash */
+  /* cursor: a soft glow that glides after the pointer; clicks make slow ripples */
   if (!reduce){
-    var ring=function(x,y,d,t,cls,delay){
-      var r=document.createElement('span'); r.className='ripple'+(cls?' '+cls:'');
-      r.style.left=x+'px'; r.style.top=y+'px'; r.style.setProperty('--d',d+'px'); r.style.setProperty('--t',t+'s');
-      if (delay) r.style.animationDelay=delay+'s';
-      document.body.appendChild(r); setTimeout(function(){ r.remove(); },(t+(delay||0))*1000+50);
-    };
-    var lx=-999, ly=-999;
-    if (matchMedia('(pointer:fine)').matches){
+    if (fine){
+      var glow=document.createElement('div'); glow.className='cursor-glow'; document.body.appendChild(glow);
+      var tx=-100, ty=-100, gx=-100, gy=-100, moving=false;
       addEventListener('pointermove',function(e){
-        var dx=e.clientX-lx, dy=e.clientY-ly;
-        if (dx*dx+dy*dy<40*40) return;
-        lx=e.clientX; ly=e.clientY;
-        ring(lx,ly,64,1.0,'soft'); ring(lx,ly,34,.8,'',.08);
-      });
-    }
-    if (fine) addEventListener('pointerdown',function(e){
-      if (e.target.closest('#player')) return;
-      var x=e.clientX, y=e.clientY;
-      ring(x,y,90,1.1,'',0); ring(x,y,140,1.3,'soft',.12); ring(x,y,200,1.5,'soft',.26);
-      for (var i=0;i<7;i++){
-        var a=Math.random()*6.283, d=20+Math.random()*30, s=document.createElement('span');
-        s.className='droplet'; s.style.left=x+'px'; s.style.top=y+'px';
-        s.style.setProperty('--dx',Math.cos(a)*d+'px'); s.style.setProperty('--dy',(Math.sin(a)*d-10)+'px');
-        document.body.appendChild(s); (function(n){ setTimeout(function(){ n.remove(); },650); })(s);
+        tx=e.clientX; ty=e.clientY; glow.classList.add('on');
+        glow.classList.toggle('big', !!e.target.closest('a,button,.tarot'));
+        if(!moving){ moving=true; requestAnimationFrame(follow); }
+      },{passive:true});
+      document.addEventListener('pointerleave',function(){ glow.classList.remove('on'); });
+      function follow(){
+        gx+=(tx-gx)*.14; gy+=(ty-gy)*.14;                       /* easing: glides, never snaps */
+        glow.style.transform='translate3d('+gx+'px,'+gy+'px,0)';
+        if (Math.abs(tx-gx)>.2 || Math.abs(ty-gy)>.2) requestAnimationFrame(follow); else moving=false;
       }
+    }
+    var palettes=[
+      {c:'rgba(220,253,255,.95)', g:'rgba(63,247,225,.45)'},   /* sea glass */
+      {c:'rgba(255,214,245,.95)', g:'rgba(255,106,213,.45)'},  /* pink */
+      {c:'rgba(232,222,255,.95)', g:'rgba(180,139,255,.45)'}   /* lilac */
+    ];
+    var styles=[
+      { rings:[[120,2.2,0,2.5],[190,2.6,.18,1.6],[260,3.0,.36,1]], fill:90 },        /* calm: three slow rings */
+      { rings:[[150,2.4,0,3],[170,2.4,.12,1]], fill:120 },                           /* double: a ring with an echo */
+      { rings:[[90,1.8,0,2],[160,2.3,.22,1.6],[230,2.8,.44,1.2],[300,3.3,.66,.8]] }, /* wide: four spreading rings */
+      { rings:[[70,1.6,0,2.5],[110,1.9,.3,1.5],[150,2.2,.6,1]], fill:60 }            /* droplet: small, staggered */
+    ];
+    var pick=0;
+    function ring(x,y,d,t,delay,w,pal,cls){
+      var r=document.createElement('span'); r.className='ripple'+(cls?' '+cls:'');
+      r.style.left=x+'px'; r.style.top=y+'px';
+      r.style.setProperty('--d',d+'px'); r.style.setProperty('--t',t+'s'); r.style.setProperty('--delay',delay+'s');
+      r.style.setProperty('--w',w+'px'); r.style.setProperty('--c',pal.c); r.style.setProperty('--g',pal.g);
+      document.body.appendChild(r); setTimeout(function(){ r.remove(); },(t+delay)*1000+100);
+    }
+    addEventListener('pointerdown',function(e){
+      if (e.target.closest('#player')) return;
+      var st=styles[pick++ % styles.length], pal=palettes[Math.random()*palettes.length|0];
+      var k=.85+Math.random()*.3;                                 /* a little size variety each time */
+      if (st.fill) ring(e.clientX,e.clientY,st.fill*k,1.4,0,0,pal,'fill');
+      st.rings.forEach(function(r){ ring(e.clientX,e.clientY,r[0]*k,r[1],r[2],r[3],pal); });
       blip(300);
     });
   }
