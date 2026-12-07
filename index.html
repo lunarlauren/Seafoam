@@ -120,7 +120,13 @@ header{display:flex;flex-direction:column;align-items:center;text-align:center;p
 .chrome{
   font-family:"Oswald","Oswald Bold",Impact,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1;margin:8px 0 0;
   font-size:clamp(72px,12vw,150px);
-  background:linear-gradient(180deg,#ffffff 0%,#dff8ff 30%,#7fa6c4 48%,#1c2f4a 51%,#9ee8ff 62%,#ffffff 80%,#c9b8ff 100%);
+  /* Night sky inside the letters: scattered stars over indigo-to-violet dusk,
+     with a seafoam glow along the horizon at the base of each letter. */
+  background:
+    radial-gradient(circle,#fff 0 1.1px,transparent 1.8px) 6px 9px/37px 31px,
+    radial-gradient(circle,#fff6c9 0 .9px,transparent 1.5px) 21px 4px/53px 43px,
+    radial-gradient(circle,#c9f7ff 0 1.4px,transparent 2.2px) 11px 23px/71px 59px,
+    linear-gradient(180deg,#1a2470 0%,#2c2f8c 24%,#5a3aa6 46%,#a04dbf 64%,#ff86d0 79%,#9ff7e4 90%,#e9fffa 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   -webkit-text-stroke:1.5px rgba(255,255,255,.65);
   filter:drop-shadow(0 4px 0 #2a0f4d) drop-shadow(0 0 22px rgba(63,247,225,.55)) drop-shadow(0 0 40px rgba(255,106,213,.35));
